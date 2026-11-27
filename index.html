@@ -2575,12 +2575,27 @@
                 <label class="form-label" data-i18n="analyticsCardLabel">Card Scope</label>
                 <select class="form-select" id="analyticsCardSelect" style="padding:8px 10px;font-size:12.5px;"></select>
               </div>
+              <div id="analyticsCurrencyWrap" style="flex:0 0 118px;min-width:0;">
+                <label class="form-label" data-i18n="analyticsCurrencyLabel">Currency</label>
+                <select class="form-select" id="analyticsCurrencySelect" style="padding:8px 10px;font-size:12.5px;"></select>
+              </div>
+            </div>
+
+            <div class="form-row" style="gap:8px;">
               <div style="flex:1;min-width:0;">
                 <label class="form-label" data-i18n="analyticsPeriodLabel">Time View</label>
                 <div class="seg-pill-group" id="analyticsPeriodGroup">
                   <button type="button" class="seg-pill-btn active" data-period="monthly" data-i18n="periodMonthly">Monthly</button>
                   <button type="button" class="seg-pill-btn" data-period="daily" data-i18n="periodDaily">Daily</button>
                 </div>
+              </div>
+              <div id="analyticsMonthPickerRow" style="flex:1;min-width:0;">
+                <label class="form-label" data-i18n="selectMonthLabel">Month</label>
+                <input type="month" class="form-input" id="analyticsMonthInput" style="padding:8px 10px;font-size:12.5px;" />
+              </div>
+              <div id="analyticsDayPickerRow" style="display:none;flex:1;min-width:0;">
+                <label class="form-label" data-i18n="selectDateLabel">Date</label>
+                <input type="date" class="form-input" id="analyticsDateInput" style="padding:8px 10px;font-size:12.5px;" />
               </div>
             </div>
 
@@ -2590,20 +2605,6 @@
                 <button type="button" class="seg-pill-btn active" data-flow="expense" data-i18n="filterExpense">Expense</button>
                 <button type="button" class="seg-pill-btn" data-flow="add" data-i18n="filterAdded">Added</button>
                 <button type="button" class="seg-pill-btn" data-flow="transfer" data-i18n="filterTransfer">Transfer</button>
-              </div>
-            </div>
-
-            <div class="form-row" id="analyticsMonthPickerRow" style="gap:8px;">
-              <div style="flex:1;">
-                <label class="form-label" data-i18n="selectMonthLabel">Month</label>
-                <input type="month" class="form-input" id="analyticsMonthInput" style="padding:8px 10px;font-size:12.5px;" />
-              </div>
-            </div>
-
-            <div class="form-row" id="analyticsDayPickerRow" style="display:none;gap:8px;">
-              <div style="flex:1;">
-                <label class="form-label" data-i18n="selectDateLabel">Date</label>
-                <input type="date" class="form-input" id="analyticsDateInput" style="padding:8px 10px;font-size:12.5px;" />
               </div>
             </div>
           </div>
@@ -2841,6 +2842,7 @@
         tabSecurity: 'PIN Lock',
         tabBackup: 'Backup & All PDF',
         analyticsCardLabel: 'Card Scope',
+        analyticsCurrencyLabel: 'Currency',
         analyticsPeriodLabel: 'Time View',
         analyticsFlowLabel: 'Flow Type',
         periodMonthly: 'Monthly',
@@ -2942,6 +2944,7 @@
         tabSecurity: 'Blocco PIN',
         tabBackup: 'Backup e PDF',
         analyticsCardLabel: 'Carta',
+        analyticsCurrencyLabel: 'Valuta',
         analyticsPeriodLabel: 'Periodo',
         analyticsFlowLabel: 'Flusso',
         periodMonthly: 'Mensile',
@@ -3043,6 +3046,7 @@
         tabSecurity: 'PIN',
         tabBackup: 'Copia y PDF',
         analyticsCardLabel: 'Tarjeta',
+        analyticsCurrencyLabel: 'Moneda',
         analyticsPeriodLabel: 'Vista',
         analyticsFlowLabel: 'Tipo',
         periodMonthly: 'Mensual',
@@ -3144,6 +3148,7 @@
         tabSecurity: 'পিন লক',
         tabBackup: 'ব্যাকআপ ও PDF',
         analyticsCardLabel: 'কার্ড নির্বাচন',
+        analyticsCurrencyLabel: 'কারেন্সি',
         analyticsPeriodLabel: 'সময়কাল',
         analyticsFlowLabel: 'লেনদেনের ধরন',
         periodMonthly: 'মাসিক',
@@ -3441,8 +3446,9 @@
     let selectedNewIcon = ICON_LIBRARY[0];
     let statementCardId = null;
 
-    // Analytics state
+    // Analytics state (strictly per-currency, never mixed)
     let analyticsCardScope = 'all';
+    let analyticsCurrencyScope = 'EUR';
     let analyticsPeriod = 'monthly';
     let analyticsFlow = 'expense';
 
@@ -3717,7 +3723,7 @@
       }
 
       if (anaMeta) {
-        anaMeta.textContent = `${t('periodMonthly')} / ${t('periodDaily')} charts & month diff`;
+        anaMeta.textContent = `Per-currency charts, daily/monthly & month diff`;
       }
 
       const themeObj = APP_THEMES.find(th => th.id === state.theme) || APP_THEMES[0];
@@ -3779,7 +3785,7 @@
       }
     }
 
-    // Analytics & Month-over-Month Comparison Logic
+    // Analytics & Month-over-Month Comparison Logic (Strictly single-currency, no mixing)
     function getLocalYearMonth(dateObj = new Date()) {
       const y = dateObj.getFullYear();
       const m = String(dateObj.getMonth() + 1).padStart(2, '0');
@@ -3814,8 +3820,24 @@
       return d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
     }
 
+    function getAvailableCurrencies() {
+      const set = new Set();
+      (state.cards || []).forEach(c => {
+        if (c.currency) set.add(c.currency);
+      });
+      (state.transactions || []).forEach(tx => {
+        const card = (state.cards || []).find(c => c.id === tx.cardId);
+        const curr = tx.currency || (card && card.currency);
+        if (curr) set.add(curr);
+      });
+      if (set.size === 0) set.add('EUR');
+      return Array.from(set);
+    }
+
     function initAndRenderAnalytics() {
       const cardSel = document.getElementById('analyticsCardSelect');
+      const currSel = document.getElementById('analyticsCurrencySelect');
+      const currWrap = document.getElementById('analyticsCurrencyWrap');
       const monthInput = document.getElementById('analyticsMonthInput');
       const dateInput = document.getElementById('analyticsDateInput');
 
@@ -3837,6 +3859,28 @@
         }
       }
 
+      const selectedCard = analyticsCardScope !== 'all'
+        ? (state.cards || []).find(c => c.id === analyticsCardScope) || null
+        : null;
+
+      if (selectedCard) {
+        analyticsCurrencyScope = selectedCard.currency || 'EUR';
+        if (currWrap) currWrap.style.display = 'none';
+      } else {
+        if (currWrap) currWrap.style.display = 'block';
+        const availCurrencies = getAvailableCurrencies();
+        if (!availCurrencies.includes(analyticsCurrencyScope)) {
+          analyticsCurrencyScope = availCurrencies[0] || 'EUR';
+        }
+        if (currSel) {
+          currSel.innerHTML = availCurrencies.map(curr => {
+            const sym = (CURRENCY_META[curr] && CURRENCY_META[curr].symbol) ? CURRENCY_META[curr].symbol.trim() : '';
+            return `<option value="${curr}" ${curr === analyticsCurrencyScope ? 'selected' : ''}>${curr} (${sym})</option>`;
+          }).join('');
+          currSel.value = analyticsCurrencyScope;
+        }
+      }
+
       if (monthInput && !monthInput.value) {
         monthInput.value = getLocalYearMonth(new Date());
       }
@@ -3853,16 +3897,43 @@
 
       const monthRow = document.getElementById('analyticsMonthPickerRow');
       const dayRow = document.getElementById('analyticsDayPickerRow');
-      if (monthRow) monthRow.style.display = analyticsPeriod === 'monthly' ? 'flex' : 'none';
-      if (dayRow) dayRow.style.display = analyticsPeriod === 'daily' ? 'flex' : 'none';
+      if (monthRow) monthRow.style.display = analyticsPeriod === 'monthly' ? 'block' : 'none';
+      if (dayRow) dayRow.style.display = analyticsPeriod === 'daily' ? 'block' : 'none';
 
       renderAnalyticsChartsAndComparison();
     }
 
-    function getTxAmountForScope(tx, selectedCardObj) {
-      if (selectedCardObj && tx.type === 'transfer' && tx.toCardId === selectedCardObj.id && tx.cardId !== selectedCardObj.id) {
-        return Number(tx.convertedAmount) || 0;
+    function getTxAmountInCurrency(tx, targetCurrency, selectedCardObj) {
+      if (selectedCardObj) {
+        if (tx.type === 'transfer' && tx.toCardId === selectedCardObj.id && tx.cardId !== selectedCardObj.id) {
+          const toCard = (state.cards || []).find(c => c.id === tx.toCardId);
+          const toCurr = toCard ? toCard.currency : targetCurrency;
+          return toCurr === targetCurrency ? (Number(tx.convertedAmount) || 0) : null;
+        }
+        const fromCard = (state.cards || []).find(c => c.id === tx.cardId);
+        const fromCurr = tx.currency || (fromCard && fromCard.currency);
+        return fromCurr === targetCurrency ? (Number(tx.totalDeducted ?? tx.amount) || 0) : null;
       }
+
+      // All cards scope: strictly match transactions belonging to targetCurrency without converting or mixing
+      if (tx.type === 'transfer') {
+        const fromCard = (state.cards || []).find(c => c.id === tx.cardId);
+        const toCard = (state.cards || []).find(c => c.id === tx.toCardId);
+        const fromCurr = tx.currency || (fromCard && fromCard.currency);
+        const toCurr = toCard && toCard.currency;
+
+        if (fromCurr === targetCurrency) {
+          return Number(tx.totalDeducted ?? tx.amount) || 0;
+        }
+        if (toCurr === targetCurrency) {
+          return Number(tx.convertedAmount) || 0;
+        }
+        return null;
+      }
+
+      const sourceCard = (state.cards || []).find(c => c.id === tx.cardId);
+      const txCurr = tx.currency || (sourceCard && sourceCard.currency);
+      if (txCurr !== targetCurrency) return null;
       return Number(tx.totalDeducted ?? tx.amount) || 0;
     }
 
@@ -3872,13 +3943,15 @@
         : null;
 
       const displayCurrency = selectedCard
-        ? selectedCard.currency
-        : ((state.cards && state.cards[0] && state.cards[0].currency) || 'EUR');
+        ? (selectedCard.currency || 'EUR')
+        : (analyticsCurrencyScope || 'EUR');
 
       const allTxs = state.transactions || [];
       const scopedTxs = allTxs.filter(tx => {
-        if (!selectedCard) return true;
-        return tx.cardId === selectedCard.id || tx.toCardId === selectedCard.id;
+        if (selectedCard) {
+          return tx.cardId === selectedCard.id || tx.toCardId === selectedCard.id;
+        }
+        return getTxAmountInCurrency(tx, displayCurrency, null) !== null;
       });
 
       const monthVal = document.getElementById('analyticsMonthInput')?.value || getLocalYearMonth(new Date());
@@ -3900,7 +3973,9 @@
       const catTotals = {};
 
       periodTxs.forEach(tx => {
-        const amt = getTxAmountForScope(tx, selectedCard);
+        const amt = getTxAmountInCurrency(tx, displayCurrency, selectedCard);
+        if (amt === null) return;
+
         if (tx.type === 'add') sumAdd += amt;
         else if (tx.type === 'expense') sumExpense += amt;
         else if (tx.type === 'transfer') sumTransfer += amt;
@@ -3942,12 +4017,12 @@
       const donutTitle = document.getElementById('donutChartTitle');
       const donutSub = document.getElementById('donutChartSub');
       const donutContainer = document.getElementById('donutChartContainer');
-      if (donutTitle) donutTitle.textContent = `${flowLabelMap[analyticsFlow]} Pie Breakdown`;
+      if (donutTitle) donutTitle.textContent = `${flowLabelMap[analyticsFlow]} Pie (${displayCurrency})`;
       if (donutSub) donutSub.textContent = `${rankedCats.length} categories`;
 
       if (donutContainer) {
         if (rankedCats.length === 0 || flowTotal <= 0) {
-          donutContainer.innerHTML = `<div style="text-align:center;padding:16px 8px;color:var(--text-secondary);font-size:12.5px;">No ${flowLabelMap[analyticsFlow].toLowerCase()} records for this selection.</div>`;
+          donutContainer.innerHTML = `<div style="text-align:center;padding:16px 8px;color:var(--text-secondary);font-size:12.5px;">No ${flowLabelMap[analyticsFlow].toLowerCase()} records in ${displayCurrency} for this selection.</div>`;
         } else {
           let currentDeg = 0;
           const segments = rankedCats.map((item, idx) => {
@@ -3990,12 +4065,12 @@
       const barTitle = document.getElementById('barChartTitle');
       const barSub = document.getElementById('barChartSub');
       const barContainer = document.getElementById('barChartContainer');
-      if (barTitle) barTitle.textContent = `${flowLabelMap[analyticsFlow]} Visual Bars`;
+      if (barTitle) barTitle.textContent = `${flowLabelMap[analyticsFlow]} Bars (${displayCurrency})`;
       if (barSub) barSub.textContent = analyticsPeriod === 'monthly' ? formatMonthLabel(monthVal) : dateVal;
 
       if (barContainer) {
         if (rankedCats.length === 0 || flowTotal <= 0) {
-          barContainer.innerHTML = `<div style="text-align:center;padding:16px 8px;color:var(--text-secondary);font-size:12.5px;">No bar data available.</div>`;
+          barContainer.innerHTML = `<div style="text-align:center;padding:16px 8px;color:var(--text-secondary);font-size:12.5px;">No bar data available in ${displayCurrency}.</div>`;
         } else {
           const maxAmt = rankedCats[0].amount || 1;
           barContainer.innerHTML = `<div class="bar-chart-list">` + rankedCats.map((item, idx) => {
@@ -4027,7 +4102,7 @@
       const listEl = document.getElementById('monthCompareList');
 
       if (badgeEl) {
-        badgeEl.textContent = `${formatMonthLabel(prevMonthKey)} ➔ ${formatMonthLabel(currMonthKey)}`;
+        badgeEl.textContent = `${formatMonthLabel(prevMonthKey)} ➔ ${formatMonthLabel(currMonthKey)} (${currency})`;
       }
 
       const targetFlow = analyticsFlow === 'add' ? 'add' : 'expense';
@@ -4040,8 +4115,10 @@
 
       scopedTxs.forEach(tx => {
         if (tx.type !== targetFlow) return;
+        const amt = getTxAmountInCurrency(tx, currency, selectedCard);
+        if (amt === null) return;
+
         const txMonth = getLocalYearMonthDay(new Date(tx.date)).slice(0, 7);
-        const amt = getTxAmountForScope(tx, selectedCard);
         const catObj = state.categories.find(c => c.id === tx.categoryId);
         const name = (catObj && catObj.name) || tx.categoryName || 'Other';
         const icon = (catObj && catObj.icon) || tx.icon || '💳';
@@ -4097,7 +4174,7 @@
       if (!listEl) return;
 
       if (rows.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center;padding:12px 8px;color:var(--text-secondary);font-size:12px;">No ${flowLabelName(targetFlow).toLowerCase()} transactions in ${formatMonthLabel(prevMonthKey)} or ${formatMonthLabel(currMonthKey)}.</div>`;
+        listEl.innerHTML = `<div style="text-align:center;padding:12px 8px;color:var(--text-secondary);font-size:12px;">No ${flowLabelName(targetFlow).toLowerCase()} transactions (${currency}) in ${formatMonthLabel(prevMonthKey)} or ${formatMonthLabel(currMonthKey)}.</div>`;
         return;
       }
 
@@ -5668,6 +5745,11 @@
       // Analytics event listeners
       document.getElementById('analyticsCardSelect')?.addEventListener('change', (e) => {
         analyticsCardScope = e.target.value;
+        initAndRenderAnalytics();
+      });
+
+      document.getElementById('analyticsCurrencySelect')?.addEventListener('change', (e) => {
+        analyticsCurrencyScope = e.target.value;
         renderAnalyticsChartsAndComparison();
       });
 
@@ -5680,8 +5762,8 @@
           });
           const monthRow = document.getElementById('analyticsMonthPickerRow');
           const dayRow = document.getElementById('analyticsDayPickerRow');
-          if (monthRow) monthRow.style.display = analyticsPeriod === 'monthly' ? 'flex' : 'none';
-          if (dayRow) dayRow.style.display = analyticsPeriod === 'daily' ? 'flex' : 'none';
+          if (monthRow) monthRow.style.display = analyticsPeriod === 'monthly' ? 'block' : 'none';
+          if (dayRow) dayRow.style.display = analyticsPeriod === 'daily' ? 'block' : 'none';
           renderAnalyticsChartsAndComparison();
         });
       });
@@ -5785,10 +5867,12 @@
 
       document.getElementById('submitTxBtn').addEventListener('click', submitTransaction);
 
-      document.getElementById('closeCustomCatBtn').addEventListener('click', () => document.getElementById('customCatBackdrop').classList.remove('open'));
+      document.getElementById('closeCustomCatBtn').addEventListener('click', () => {
+        document.getElementById('customCatBackdrop').classList.remove('open');
+      });
       document.getElementById('saveCustomCatBtn').addEventListener('click', () => {
         const name = document.getElementById('newCatName').value.trim();
-        if (!name) return showToast('Enter a category name', true);
+        if (!name) return;
         const newCat = { id: 'cat_' + Date.now(), name, icon: selectedNewIcon };
         state.categories.push(newCat);
         selectedCatId = newCat.id;
@@ -5796,37 +5880,34 @@
         populateHomeCategoryFilter();
         renderCategoryStrip();
         document.getElementById('customCatBackdrop').classList.remove('open');
-        showToast(`"${name}" added`);
       });
 
-      document.getElementById('closeStmtBtn').addEventListener('click', () => document.getElementById('statementBackdrop').classList.remove('open'));
+      document.getElementById('closeStmtBtn').addEventListener('click', () => {
+        document.getElementById('statementBackdrop').classList.remove('open');
+      });
       ['stmtFromDate', 'stmtToDate', 'stmtSearchInput', 'stmtTypeFilter'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('input', renderStatementTransactions);
-        if (el && el.tagName === 'SELECT') el.addEventListener('change', renderStatementTransactions);
+        document.getElementById(id).addEventListener('input', renderStatementTransactions);
+        document.getElementById(id).addEventListener('change', renderStatementTransactions);
       });
 
       document.getElementById('downloadPdfBtn').addEventListener('click', async () => {
         const card = state.cards.find(c => c.id === statementCardId);
         if (!card) return;
-
         const filtered = getFilteredStatementTransactions(card);
         const blob = buildStatementPdfBlob(card, filtered);
-        const fileName = `PocketFlow_${card.name.replace(/\s+/g, '_')}_${card.digits}.pdf`;
+        const fileName = `${card.name.replace(/\s+/g, '_')}_Statement_${new Date().toISOString().slice(0, 10)}.pdf`;
         await exportPdfBlob(blob, fileName, 'Statement PDF ready to save!');
       });
 
       document.getElementById('settingsBtn').addEventListener('click', openSettingsModal);
-      document.getElementById('closeSettingsBtn').addEventListener('click', () => document.getElementById('settingsBackdrop').classList.remove('open'));
-      document.getElementById('settingsBackdrop')?.addEventListener('click', (e) => {
-        if (e.target.id === 'settingsBackdrop') {
-          document.getElementById('settingsBackdrop').classList.remove('open');
-        }
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+        document.getElementById('settingsBackdrop').classList.remove('open');
       });
 
-      document.querySelectorAll('.settings-menu-card[data-open-panel]').forEach(cardBtn => {
-        cardBtn.addEventListener('click', () => {
-          openSettingsPanel(cardBtn.dataset.openPanel);
+      document.querySelectorAll('#settingsMenuGrid .settings-menu-card[data-open-panel]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetPanel = btn.getAttribute('data-open-panel');
+          if (targetPanel) openSettingsPanel(targetPanel);
         });
       });
 
@@ -5836,164 +5917,161 @@
       });
 
       document.getElementById('saveNewCardBtn').addEventListener('click', () => {
-        const name = document.getElementById('newCardName').value.trim();
-        if (!name) return showToast('Please enter card name', true);
-        const digits = document.getElementById('newCardDigits').value.trim() || String(Math.floor(1000 + Math.random() * 9000));
-        const currency = document.getElementById('newCardCurrency').value || 'EUR';
-        const balance = parseFloat(document.getElementById('newCardBalance').value) || 0;
+        const name = document.getElementById('newCardName').value.trim() || 'New Card';
+        const digits = (document.getElementById('newCardDigits').value.trim() || '0000').slice(-4);
+        const currency = document.getElementById('newCardCurrency').value;
+        const bal = parseFloat(document.getElementById('newCardBalance').value) || 0;
 
         state.cards.push({
           id: 'card_' + Date.now(),
           name,
           digits,
           currency,
-          balance,
+          balance: bal,
           gradient: selectedGradient,
           network: selectedNetwork
         });
 
+        saveState();
         document.getElementById('newCardName').value = '';
         document.getElementById('newCardDigits').value = '';
         document.getElementById('newCardBalance').value = '';
-        saveState();
         renderSettingsCards();
         refreshAll(false);
-        showToast('New card added');
-      });
-
-      document.getElementById('resetWalletBtn').addEventListener('click', () => {
-        if (!confirm('Reset all card balances & transactions to 0?')) return;
-        state = getZeroedWalletState();
-        activeCardIndex = 0;
-        saveState();
-        renderSettingsCards();
-        refreshAll(true);
-        document.getElementById('settingsBackdrop').classList.remove('open');
-        showToast('All balances reset to 0');
+        showToast('Card added!');
       });
 
       document.getElementById('copyBackupBtn').addEventListener('click', async () => {
-        const jsonStr = JSON.stringify(state, null, 2);
-        const encryptedStr = encryptBackupPayload(jsonStr);
+        const rawJson = JSON.stringify(state, null, 2);
+        const encryptedStr = encryptBackupPayload(rawJson);
+
+        const smallInput = document.getElementById('backupSmallInput');
+        if (smallInput) smallInput.value = encryptedStr;
+        clearDecryptedJsonState();
+
         try {
           await navigator.clipboard.writeText(encryptedStr);
           showToast('Encrypted backup copied!');
         } catch (e) {
-          const temp = document.createElement('textarea');
-          temp.value = encryptedStr;
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand('copy');
-          temp.remove();
-          showToast('Encrypted backup copied!');
+          showToast('Encrypted text generated!');
         }
       });
 
-      const smallInputEl = document.getElementById('backupSmallInput');
-      const pasteBtnEl = document.getElementById('pasteEncryptedBtn');
-      const jsonBtnEl = document.getElementById('decryptedJsonBtn');
+      document.getElementById('pasteEncryptedBtn')?.addEventListener('click', async () => {
+        const smallInput = document.getElementById('backupSmallInput');
+        if (!smallInput) return;
 
-      if (pasteBtnEl && smallInputEl) {
-        pasteBtnEl.addEventListener('click', async () => {
-          triggerHaptic();
-          let pastedText = '';
-          try {
-            if (navigator.clipboard && navigator.clipboard.readText) {
-              pastedText = await navigator.clipboard.readText();
-            }
-          } catch (err) {}
-
-          if (!pastedText || !pastedText.trim()) {
-            smallInputEl.focus();
-            showToast('Tap input & Paste encrypted text', false);
-            return;
+        let pastedText = '';
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            pastedText = await navigator.clipboard.readText();
           }
+        } catch (e) {}
 
-          smallInputEl.value = pastedText.trim();
+        if (pastedText && pastedText.trim()) {
+          smallInput.value = pastedText.trim();
+        }
+
+        const val = smallInput.value.trim();
+        if (!val) {
+          showToast('Paste encrypted backup text first!', true);
+          return;
+        }
+
+        try {
+          decryptFromEncryptedInput(val);
+          showToast('Decrypted! Tap JSON to view or Backup Restore.');
+        } catch (err) {
+          clearDecryptedJsonState();
+          showToast('Invalid encrypted backup text!', true);
+        }
+      });
+
+      document.getElementById('backupSmallInput')?.addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (!val) {
+          clearDecryptedJsonState();
+          return;
+        }
+        try {
+          decryptFromEncryptedInput(val);
+        } catch (err) {
+          const jsonBtn = document.getElementById('decryptedJsonBtn');
+          if (jsonBtn) jsonBtn.style.display = 'none';
+        }
+      });
+
+      document.getElementById('decryptedJsonBtn')?.addEventListener('click', () => {
+        const smallInput = document.getElementById('backupSmallInput');
+        if (!currentParsedBackupData && smallInput && smallInput.value.trim()) {
           try {
-            decryptFromEncryptedInput(smallInputEl.value);
-            showToast('Decrypted! JSON button ready');
+            decryptFromEncryptedInput(smallInput.value.trim());
           } catch (err) {
-            clearDecryptedJsonState();
-            showToast('Invalid encrypted backup text', true);
-          }
-        });
-
-        smallInputEl.addEventListener('input', () => {
-          const val = smallInputEl.value.trim();
-          if (!val) {
-            clearDecryptedJsonState();
+            showToast('Cannot decrypt backup text!', true);
             return;
           }
-          try {
-            decryptFromEncryptedInput(val);
-          } catch (err) {
-            clearDecryptedJsonState();
-          }
-        });
-      }
-
-      if (jsonBtnEl) {
-        jsonBtnEl.addEventListener('click', () => {
-          triggerHaptic();
-          if (!currentDecryptedJsonString && smallInputEl && smallInputEl.value.trim()) {
-            try {
-              decryptFromEncryptedInput(smallInputEl.value.trim());
-            } catch (e) {
-              showToast('Could not decrypt text', true);
-              return;
-            }
-          }
-          if (!currentDecryptedJsonString) {
-            showToast('Nothing decrypted yet', true);
-            return;
-          }
-          const previewBox = document.getElementById('decryptedPreviewBox');
-          const jsonArea = document.getElementById('decryptedJsonArea');
-          if (previewBox && jsonArea) {
-            jsonArea.value = currentDecryptedJsonString;
-            previewBox.style.display = previewBox.style.display === 'none' ? 'block' : 'block';
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(currentDecryptedJsonString).catch(() => {});
-          }
-          showToast('Decrypted JSON shown & copied!');
-        });
-      }
+        }
+        if (!currentDecryptedJsonString) {
+          showToast('No decrypted JSON available', true);
+          return;
+        }
+        const previewBox = document.getElementById('decryptedPreviewBox');
+        const jsonArea = document.getElementById('decryptedJsonArea');
+        if (jsonArea) jsonArea.value = currentDecryptedJsonString;
+        if (previewBox) {
+          previewBox.style.display = previewBox.style.display === 'none' ? 'block' : 'block';
+        }
+        showToast('Decrypted JSON shown below');
+      });
 
       document.getElementById('restoreBackupBtn').addEventListener('click', () => {
-        triggerHaptic();
-        const raw = smallInputEl ? smallInputEl.value.trim() : '';
+        const smallInput = document.getElementById('backupSmallInput');
+        const raw = smallInput ? smallInput.value.trim() : '';
+
         if (!raw) {
-          return showToast('Paste encrypted backup first', true);
+          showToast('Paste encrypted backup text first!', true);
+          return;
         }
 
         try {
           const parsed = currentParsedBackupData || decryptFromEncryptedInput(raw);
-          if (parsed && Array.isArray(parsed.cards) && parsed.cards.length > 0) {
-            state = {
-              ...getDefaultState(),
-              ...parsed,
-              hideTotalBalance: Boolean(parsed.hideTotalBalance !== undefined ? parsed.hideTotalBalance : parsed.hideBalances),
-              hideActivityBalances: Boolean(parsed.hideActivityBalances !== undefined ? parsed.hideActivityBalances : parsed.hideBalances),
-              pinEnabled: Boolean(parsed.pinEnabled && parsed.pinHash),
-              pinHash: parsed.pinHash || '',
-              recoveryHash: parsed.recoveryHash || hashSecret('0000')
-            };
-            delete state.pinCode;
-            activeCardIndex = 0;
-            saveState();
-            refreshAll(true);
-            smallInputEl.value = '';
-            clearDecryptedJsonState();
-            document.getElementById('settingsBackdrop').classList.remove('open');
-            showToast('Backup restored successfully!');
-          } else {
-            showToast('Invalid backup data', true);
+          if (!parsed || !Array.isArray(parsed.cards) || parsed.cards.length === 0) {
+            throw new Error('Invalid');
           }
-        } catch (e) {
-          showToast('Invalid encrypted backup or JSON', true);
+          if (!parsed.theme) parsed.theme = parsed.darkMode ? 'dark' : 'light';
+          if (!parsed.lang) parsed.lang = 'en';
+          const legacyHide = Boolean(parsed.hideBalances);
+          parsed.hideTotalBalance = parsed.hideTotalBalance !== undefined ? Boolean(parsed.hideTotalBalance) : legacyHide;
+          parsed.hideActivityBalances = parsed.hideActivityBalances !== undefined ? Boolean(parsed.hideActivityBalances) : legacyHide;
+          parsed.pinHash = parsed.pinHash || '';
+          parsed.pinEnabled = Boolean(parsed.pinEnabled && parsed.pinHash);
+          parsed.recoveryHash = parsed.recoveryHash || hashSecret('0000');
+
+          state = parsed;
+          activeCardIndex = 0;
+          saveState();
+          refreshAll(false);
+          renderSettingsCards();
+          renderThemeAndLangGrids();
+          renderSecurityTab();
+          showSettingsMenuHub();
+          showToast('Backup restored!');
+        } catch (err) {
+          showToast('Invalid encrypted backup text!', true);
         }
+      });
+
+      document.getElementById('resetWalletBtn').addEventListener('click', () => {
+        triggerHaptic();
+        if (!confirm('Reset all card balances to 0 and clear transactions?')) return;
+        state = getZeroedWalletState();
+        activeCardIndex = 0;
+        saveState();
+        refreshAll(false);
+        renderSettingsCards();
+        renderSecurityTab();
+        showSettingsMenuHub();
+        showToast('All balances reset to 0!');
       });
 
       refreshAll(false);
