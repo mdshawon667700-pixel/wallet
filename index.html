@@ -1609,33 +1609,76 @@
       100% { transform: translate(var(--tx), var(--ty)) rotate(240deg) scale(0.4); opacity: 0; }
     }
 
+    /* Modern iOS-style Segmented Tabs in Settings */
     .tabs-bar {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       background: var(--bg-subtle);
       padding: 4px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-      gap: 2px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+      gap: 4px;
+      border: 1px solid var(--border-color);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
     }
 
     .tab-btn {
-      flex: 1;
-      padding: 8px 6px;
-      border: none;
-      border-radius: 10px;
+      padding: 8px 4px;
+      border: 1px solid transparent;
+      border-radius: 14px;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
-      transition: var(--theme-transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      line-height: 1.15;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.22s ease,
+                  color 0.22s ease,
+                  box-shadow 0.22s ease,
+                  border-color 0.22s ease;
+    }
+
+    .tab-btn:active {
+      transform: scale(0.95);
+    }
+
+    .tab-btn .tab-ico {
+      font-size: 15px;
+      line-height: 1;
+      transition: transform 0.2s ease;
     }
 
     .tab-btn.active {
       background: var(--bg-card);
       color: var(--text-primary);
-      box-shadow: var(--shadow-sm);
+      font-weight: 800;
+      border-color: var(--border-color);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .tab-btn.active .tab-ico {
+      transform: scale(1.08);
+    }
+
+    .settings-tab-panel {
+      animation: tabPanelFade 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes tabPanelFade {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .form-group {
@@ -2123,14 +2166,26 @@
         <button class="icon-btn" id="closeSettingsBtn">✕</button>
       </div>
 
-      <div class="tabs-bar">
-        <button class="tab-btn active" data-tab="cardsTab" data-i18n="tabCards">My Cards</button>
-        <button class="tab-btn" data-tab="appearanceTab" data-i18n="tabAppearance">Themes & Lang</button>
-        <button class="tab-btn" data-tab="securityTab" data-i18n="tabSecurity">PIN Lock</button>
-        <button class="tab-btn" data-tab="backupTab" data-i18n="tabBackup">Backup</button>
+      <div class="tabs-bar" role="tablist" aria-label="Settings sections">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="cardsTab">
+          <span class="tab-ico">💳</span>
+          <span data-i18n="tabCards">My Cards</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="appearanceTab">
+          <span class="tab-ico">🎨</span>
+          <span data-i18n="tabAppearance">Themes & Lang</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="securityTab">
+          <span class="tab-ico">🔒</span>
+          <span data-i18n="tabSecurity">PIN Lock</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="backupTab">
+          <span class="tab-ico">💾</span>
+          <span data-i18n="tabBackup">Backup</span>
+        </button>
       </div>
 
-      <div id="cardsTab">
+      <div id="cardsTab" class="settings-tab-panel">
         <div id="settingsCardsList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
 
         <div style="background:var(--bg-subtle);padding:14px;border-radius:18px;">
@@ -2160,7 +2215,7 @@
         </div>
       </div>
 
-      <div id="appearanceTab" style="display:none;">
+      <div id="appearanceTab" class="settings-tab-panel" style="display:none;">
         <div class="form-group">
           <label class="form-label" data-i18n="chooseTheme">Choose App Theme</label>
           <div class="theme-grid" id="settingsThemeGrid"></div>
@@ -2171,7 +2226,7 @@
         </div>
       </div>
 
-      <div id="securityTab" style="display:none;">
+      <div id="securityTab" class="settings-tab-panel" style="display:none;">
         <div class="security-status-card">
           <div>
             <div style="font-size:14.5px;font-weight:800;" data-i18n="pinLockTitle">4-Digit App PIN</div>
@@ -2197,7 +2252,7 @@
         </div>
       </div>
 
-      <div id="backupTab" style="display:none;">
+      <div id="backupTab" class="settings-tab-panel" style="display:none;">
         <div class="form-group">
           <label class="form-label" data-i18n="copyBackupLabel">1. Encrypted Backup</label>
           <button class="send-cta" style="width:100%;margin:4px 0 0;height:46px;font-size:14px;" id="copyBackupBtn" data-i18n="copyBackupBtn">🔐 Copy Encrypted Backup</button>
@@ -3922,7 +3977,6 @@
       document.getElementById('customCatBackdrop').classList.add('open');
     }
 
-    /* Structured Analytics Helper for Card Statement & PDF Reports */
     function computeCardAnalytics(card, transactions) {
       let totalAdded = 0;
       let totalExpense = 0;
@@ -4037,7 +4091,6 @@
       const filtered = getFilteredStatementTransactions(card);
       const analytics = computeCardAnalytics(card, filtered);
 
-      // Update Cash Flow Summary Cards inside Statement Modal
       document.getElementById('stmtAddedVal').textContent = `+${formatMoney(analytics.totalAdded + analytics.totalTransferIn, card.currency)}`;
       document.getElementById('stmtExpenseVal').textContent = `−${formatMoney(analytics.totalExpense + analytics.totalTransferOut, card.currency)}`;
       const netPrefix = analytics.netFlow > 0 ? '+' : analytics.netFlow < 0 ? '−' : '';
@@ -4045,7 +4098,6 @@
       netEl.textContent = `${netPrefix}${formatMoney(Math.abs(analytics.netFlow), card.currency)}`;
       netEl.style.color = analytics.netFlow > 0 ? 'var(--emerald)' : analytics.netFlow < 0 ? 'var(--danger)' : 'var(--text-primary)';
 
-      // Render Category-wise Breakdown Pills inside Statement Modal
       if (catStrip && analytics.categories.length > 0) {
         analytics.categories.forEach(c => {
           const chip = document.createElement('div');
@@ -4094,7 +4146,6 @@
       });
     }
 
-    /* Multi-Page Clean PDF Generator Helper */
     function generateMultiPageTextPdf(lines) {
       const escPdf = (str) =>
         String(str || '')
@@ -4126,14 +4177,13 @@
       if (pagesLines.length === 0) pagesLines.push(['PocketFlow Report']);
 
       const objects = [];
-      // 1: Catalog, 2: Pages, 3: Helvetica Regular, 4: Helvetica Bold
       objects.push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
 
       const pageObjNums = [];
       let nextObjNum = 5;
       pagesLines.forEach(() => {
         pageObjNums.push(nextObjNum);
-        nextObjNum += 2; // page obj + content stream obj
+        nextObjNum += 2;
       });
 
       const kidsStr = pageObjNums.map(n => `${n} 0 R`).join(' ');
@@ -4202,7 +4252,6 @@
       lines.push(`Generated: ${new Date().toLocaleString('en-GB')}`);
       lines.push('======================================================================================');
 
-      // Section 1: Clear Cash Flow Summary
       lines.push({ text: '1. CASH FLOW SUMMARY (WHERE MONEY CAME FROM & WENT)', bold: true });
       lines.push(`   + Total Added (Income):        +${formatMoney(analytics.totalAdded, card.currency, true)}`);
       if (analytics.totalTransferIn > 0) {
@@ -4219,7 +4268,6 @@
       });
       lines.push('--------------------------------------------------------------------------------------');
 
-      // Section 2: Category-by-Category Cost & Income Breakdown
       lines.push({ text: '2. CATEGORY BREAKDOWN (HOW MUCH SPENT / ADDED PER CATEGORY)', bold: true });
       const expenseCats = analytics.categories.filter(c => c.expense > 0);
       const incomeCats = analytics.categories.filter(c => c.added > 0);
@@ -4265,7 +4313,6 @@
 
       lines.push('--------------------------------------------------------------------------------------');
 
-      // Section 3: Full Chronological Transactions List
       lines.push({ text: `3. TRANSACTION DETAILS (${transactions.length} RECORDS)`, bold: true });
       if (!transactions.length) {
         lines.push('   No transactions found for the selected filter.');
@@ -4300,7 +4347,6 @@
         currencyTotals[curr] = (currencyTotals[curr] || 0) + bal;
       });
 
-      // Group Cash Flow & Category Expenses per Currency
       const flowByCurrency = {};
       const catExpenseByCurrency = {};
 
@@ -4814,12 +4860,26 @@
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          triggerHaptic();
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
           btn.classList.add('active');
-          document.getElementById('cardsTab').style.display = btn.dataset.tab === 'cardsTab' ? 'block' : 'none';
-          document.getElementById('appearanceTab').style.display = btn.dataset.tab === 'appearanceTab' ? 'block' : 'none';
-          document.getElementById('securityTab').style.display = btn.dataset.tab === 'securityTab' ? 'block' : 'none';
-          document.getElementById('backupTab').style.display = btn.dataset.tab === 'backupTab' ? 'block' : 'none';
+          btn.setAttribute('aria-selected', 'true');
+
+          const panels = ['cardsTab', 'appearanceTab', 'securityTab', 'backupTab'];
+          panels.forEach(panelId => {
+            const panelEl = document.getElementById(panelId);
+            if (!panelEl) return;
+            const isMatch = panelId === btn.dataset.tab;
+            panelEl.style.display = isMatch ? 'block' : 'none';
+            if (isMatch) {
+              panelEl.classList.remove('settings-tab-panel');
+              void panelEl.offsetWidth;
+              panelEl.classList.add('settings-tab-panel');
+            }
+          });
         });
       });
 
