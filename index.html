@@ -439,8 +439,8 @@
     }
 
     .icon-btn {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--border-color);
       background: var(--bg-card);
@@ -449,7 +449,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 15px;
       box-shadow: var(--shadow-sm);
       touch-action: manipulation;
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), var(--theme-transition);
@@ -457,15 +457,6 @@
 
     .icon-btn:active {
       transform: scale(0.9);
-    }
-
-    .lang-badge-btn {
-      width: auto;
-      padding: 0 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
     }
 
     .hero-section {
@@ -1411,7 +1402,7 @@
       padding: 24px 22px calc(28px + env(safe-area-inset-bottom));
       box-shadow: var(--shadow-lg);
       animation: sheetRise 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
       transition: var(--theme-transition);
     }
@@ -1613,7 +1604,7 @@
     .settings-menu-grid {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       animation: tabPanelFade 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -1623,7 +1614,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 15px 16px;
+      padding: 13px 15px;
       border-radius: 20px;
       border: 1px solid var(--border-color);
       background: var(--bg-subtle);
@@ -1644,32 +1635,32 @@
     .settings-menu-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
       min-width: 0;
     }
 
     .settings-menu-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 15px;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 19px;
       flex-shrink: 0;
       box-shadow: var(--shadow-sm);
     }
 
     .settings-menu-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
 
     .settings-menu-meta {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-secondary);
       margin-top: 2px;
       white-space: nowrap;
@@ -1731,6 +1722,288 @@
         opacity: 1;
         transform: translateY(0);
       }
+    }
+
+    /* Analytics, Charts & Month-over-Month Comparison Styles */
+    .analytics-controls-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .seg-pill-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      background: var(--bg-input);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+    }
+
+    .seg-pill-group.three-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seg-pill-btn {
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .seg-pill-btn.active {
+      background: var(--accent-dark);
+      color: var(--accent-dark-text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .analytics-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .analytics-kpi-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .analytics-kpi-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .analytics-kpi-val {
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .visual-chart-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .visual-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .visual-card-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Bar Chart Rows */
+    .bar-chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-row-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bar-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      gap: 8px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      min-width: 4px;
+    }
+
+    /* Donut / Pie Chart Layout */
+    .donut-layout {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .donut-ring-wrap {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .donut-hole {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .donut-hole-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .donut-hole-val {
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .donut-legend {
+      flex: 1;
+      min-width: 150px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .donut-legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .donut-legend-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .donut-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Month Comparison Delta Cards */
+    .compare-summary-banner {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .compare-stat-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .compare-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .compare-cat-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .compare-delta-badge {
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .compare-delta-badge.up-bad {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .compare-delta-badge.down-good {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+
+    .compare-delta-badge.up-good {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+
+    .compare-delta-badge.down-bad {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .compare-delta-badge.neutral {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
     }
 
     .form-group {
@@ -1957,9 +2230,6 @@
           </div>
         </div>
         <div class="header-actions">
-          <button class="icon-btn lang-badge-btn" id="allSummaryPdfBtn" title="All Cards Summary PDF">📄 All</button>
-          <button class="icon-btn lang-badge-btn" id="quickLangBtn" title="Switch Language">EN</button>
-          <button class="icon-btn" id="quickThemeBtn" title="Switch Theme">🎨</button>
           <button class="icon-btn" id="settingsBtn" title="Wallet Settings" aria-label="Wallet Settings">⚙️</button>
         </div>
       </header>
@@ -2034,24 +2304,6 @@
         <div class="color-swatches" id="editCardDesignSwatches"></div>
       </div>
       <button class="send-cta" style="width:100%;margin:14px 0 0;" id="applyCardDesignBtn" data-i18n="updateDesignBtn">Update Design</button>
-    </div>
-  </div>
-
-  <!-- Quick Theme & Language Picker Bottom Sheet -->
-  <div class="modal-backdrop" id="appearanceBackdrop">
-    <div class="bottom-sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h3 style="font-size:18px;font-weight:800;" data-i18n="appearanceTitle">Theme & Language</h3>
-        <button class="icon-btn" id="closeAppearanceBtn">✕</button>
-      </div>
-      <div class="form-group">
-        <label class="form-label" data-i18n="chooseTheme">Choose App Theme</label>
-        <div class="theme-grid" id="quickThemeGrid"></div>
-      </div>
-      <div class="form-group" style="margin-bottom:0;">
-        <label class="form-label" data-i18n="chooseLang">Choose Language</label>
-        <div class="lang-grid" id="quickLangGrid"></div>
-      </div>
     </div>
   </div>
 
@@ -2173,7 +2425,6 @@
         </div>
       </div>
 
-      <!-- Clear Cash Flow Summary Grid -->
       <div class="stmt-flow-grid" id="stmtFlowGrid">
         <div class="stmt-flow-card">
           <div class="stmt-flow-lbl" data-i18n="filterAdded">Added</div>
@@ -2189,7 +2440,6 @@
         </div>
       </div>
 
-      <!-- Category-wise Breakdown Strip -->
       <div class="stmt-cat-strip" id="stmtCatStrip"></div>
 
       <div class="form-row" style="display:flex;gap:10px;margin-bottom:10px;">
@@ -2231,6 +2481,17 @@
           <span class="settings-menu-chevron">›</span>
         </button>
 
+        <button type="button" class="settings-menu-card" data-open-panel="analyticsTab">
+          <div class="settings-menu-left">
+            <div class="settings-menu-badge">📊</div>
+            <div>
+              <div class="settings-menu-title" data-i18n="tabAnalytics">Analytics & Compare</div>
+              <div class="settings-menu-meta" id="menuAnalyticsMeta">Charts, daily/monthly & month diff</div>
+            </div>
+          </div>
+          <span class="settings-menu-chevron">›</span>
+        </button>
+
         <button type="button" class="settings-menu-card" data-open-panel="appearanceTab">
           <div class="settings-menu-left">
             <div class="settings-menu-badge">🎨</div>
@@ -2257,8 +2518,8 @@
           <div class="settings-menu-left">
             <div class="settings-menu-badge">💾</div>
             <div>
-              <div class="settings-menu-title" data-i18n="tabBackup">Backup</div>
-              <div class="settings-menu-meta" id="menuBackupMeta">Encrypted backup, restore & reset</div>
+              <div class="settings-menu-title" data-i18n="tabBackup">Backup & All PDF</div>
+              <div class="settings-menu-meta" id="menuBackupMeta">All PDF, encrypted backup & reset</div>
             </div>
           </div>
           <span class="settings-menu-chevron">›</span>
@@ -2270,11 +2531,12 @@
         <div class="settings-panel-header">
           <button type="button" class="settings-back-btn" id="backToSettingsMenuBtn">
             <span>←</span>
-            <span data-i18n="backToMenuBtn">Settings Menu</span>
+            <span data-i18n="backToMenuBtn">Menu</span>
           </button>
           <span class="settings-active-section-title" id="settingsActivePanelTitle">My Cards</span>
         </div>
 
+        <!-- 1. My Cards Panel -->
         <div id="cardsTab" class="settings-tab-panel" style="display:none;">
           <div id="settingsCardsList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
 
@@ -2305,6 +2567,93 @@
           </div>
         </div>
 
+        <!-- 2. Analytics, Visual Charts & Month-over-Month Comparison Panel -->
+        <div id="analyticsTab" class="settings-tab-panel" style="display:none;">
+          <div class="analytics-controls-card">
+            <div class="form-row" style="gap:8px;">
+              <div style="flex:1;min-width:0;">
+                <label class="form-label" data-i18n="analyticsCardLabel">Card Scope</label>
+                <select class="form-select" id="analyticsCardSelect" style="padding:8px 10px;font-size:12.5px;"></select>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <label class="form-label" data-i18n="analyticsPeriodLabel">Time View</label>
+                <div class="seg-pill-group" id="analyticsPeriodGroup">
+                  <button type="button" class="seg-pill-btn active" data-period="monthly" data-i18n="periodMonthly">Monthly</button>
+                  <button type="button" class="seg-pill-btn" data-period="daily" data-i18n="periodDaily">Daily</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label" data-i18n="analyticsFlowLabel">Flow Type</label>
+              <div class="seg-pill-group three-col" id="analyticsFlowGroup">
+                <button type="button" class="seg-pill-btn active" data-flow="expense" data-i18n="filterExpense">Expense</button>
+                <button type="button" class="seg-pill-btn" data-flow="add" data-i18n="filterAdded">Added</button>
+                <button type="button" class="seg-pill-btn" data-flow="transfer" data-i18n="filterTransfer">Transfer</button>
+              </div>
+            </div>
+
+            <div class="form-row" id="analyticsMonthPickerRow" style="gap:8px;">
+              <div style="flex:1;">
+                <label class="form-label" data-i18n="selectMonthLabel">Month</label>
+                <input type="month" class="form-input" id="analyticsMonthInput" style="padding:8px 10px;font-size:12.5px;" />
+              </div>
+            </div>
+
+            <div class="form-row" id="analyticsDayPickerRow" style="display:none;gap:8px;">
+              <div style="flex:1;">
+                <label class="form-label" data-i18n="selectDateLabel">Date</label>
+                <input type="date" class="form-input" id="analyticsDateInput" style="padding:8px 10px;font-size:12.5px;" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Strip for Selected Card & Period -->
+          <div class="analytics-kpi-grid" id="analyticsKpiGrid">
+            <div class="analytics-kpi-card">
+              <div class="analytics-kpi-lbl" data-i18n="filterAdded">Added</div>
+              <div class="analytics-kpi-val" id="anaKpiAdd" style="color:var(--emerald);">+€0</div>
+            </div>
+            <div class="analytics-kpi-card">
+              <div class="analytics-kpi-lbl" data-i18n="filterExpense">Expense</div>
+              <div class="analytics-kpi-val" id="anaKpiExpense" style="color:var(--danger);">−€0</div>
+            </div>
+            <div class="analytics-kpi-card">
+              <div class="analytics-kpi-lbl" data-i18n="filterTransfer">Transfer</div>
+              <div class="analytics-kpi-val" id="anaKpiTransfer" style="color:var(--blue);">⇄ €0</div>
+            </div>
+          </div>
+
+          <!-- Pie / Donut Visual Breakdown -->
+          <div class="visual-chart-card">
+            <div class="visual-card-title">
+              <span id="donutChartTitle">Category Share (Pie)</span>
+              <span class="visual-card-sub" id="donutChartSub">0 categories</span>
+            </div>
+            <div id="donutChartContainer"></div>
+          </div>
+
+          <!-- Bar Chart Visual Breakdown -->
+          <div class="visual-chart-card">
+            <div class="visual-card-title">
+              <span id="barChartTitle">Category Visual Bars</span>
+              <span class="visual-card-sub" id="barChartSub">Ranked by amount</span>
+            </div>
+            <div id="barChartContainer"></div>
+          </div>
+
+          <!-- Previous Month vs Running Month Category Comparison -->
+          <div class="visual-chart-card" style="margin-bottom:0;">
+            <div class="visual-card-title">
+              <span data-i18n="prevVsCurrTitle">Previous Month vs Running Month</span>
+              <span class="visual-card-sub" id="monthCompareBadge">Prev vs Curr</span>
+            </div>
+            <div class="compare-summary-banner" id="monthCompareSummary"></div>
+            <div class="compare-list" id="monthCompareList"></div>
+          </div>
+        </div>
+
+        <!-- 3. Themes & Language Panel -->
         <div id="appearanceTab" class="settings-tab-panel" style="display:none;">
           <div class="form-group">
             <label class="form-label" data-i18n="chooseTheme">Choose App Theme</label>
@@ -2316,6 +2665,7 @@
           </div>
         </div>
 
+        <!-- 4. PIN Lock Panel -->
         <div id="securityTab" class="settings-tab-panel" style="display:none;">
           <div class="security-status-card">
             <div>
@@ -2342,7 +2692,17 @@
           </div>
         </div>
 
+        <!-- 5. Backup & All PDF Panel -->
         <div id="backupTab" class="settings-tab-panel" style="display:none;">
+          <div class="form-group">
+            <label class="form-label" data-i18n="allReportLabel">Full Wallet Statement (All Cards)</label>
+            <button type="button" class="action-sheet-btn" style="margin-bottom:0;background:var(--blue-bg);color:var(--blue);border-color:transparent;" id="allSummaryPdfBtn" data-i18n="downloadAllPdfBtn">
+              📄 Download All Cards Summary PDF
+            </button>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border-color);margin:16px 0;" />
+
           <div class="form-group">
             <label class="form-label" data-i18n="copyBackupLabel">1. Encrypted Backup</label>
             <button class="send-cta" style="width:100%;margin:4px 0 0;height:46px;font-size:14px;" id="copyBackupBtn" data-i18n="copyBackupBtn">🔐 Copy Encrypted Backup</button>
@@ -2433,6 +2793,12 @@
       { code: 'bn', short: 'বাং', label: '🇧🇩 বাংলা' }
     ];
 
+    const CHART_PALETTE = [
+      '#ef4444', '#3b82f6', '#10b981', '#f59e0b',
+      '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16',
+      '#f97316', '#6366f1'
+    ];
+
     const TRANSLATIONS = {
       en: {
         walletTitle: 'Wallet',
@@ -2470,9 +2836,20 @@
         settingsTitle: 'Wallet Settings',
         backToMenuBtn: 'Menu',
         tabCards: 'My Cards',
+        tabAnalytics: 'Analytics & Compare',
         tabAppearance: 'Themes & Lang',
         tabSecurity: 'PIN Lock',
-        tabBackup: 'Backup',
+        tabBackup: 'Backup & All PDF',
+        analyticsCardLabel: 'Card Scope',
+        analyticsPeriodLabel: 'Time View',
+        analyticsFlowLabel: 'Flow Type',
+        periodMonthly: 'Monthly',
+        periodDaily: 'Daily',
+        selectMonthLabel: 'Month',
+        selectDateLabel: 'Date',
+        prevVsCurrTitle: 'Previous Month vs Running Month',
+        allReportLabel: 'Full Wallet Statement (All Cards)',
+        downloadAllPdfBtn: '📄 Download All Cards Summary PDF',
         changeCardDesignTitle: 'Change Card Design',
         updateDesignBtn: 'Update Design',
         designBtnLabel: '🎨 Design',
@@ -2560,9 +2937,20 @@
         settingsTitle: 'Impostazioni',
         backToMenuBtn: 'Menu',
         tabCards: 'Le Mie Carte',
+        tabAnalytics: 'Analisi e Confronto',
         tabAppearance: 'Temi e Lingua',
         tabSecurity: 'Blocco PIN',
-        tabBackup: 'Backup',
+        tabBackup: 'Backup e PDF',
+        analyticsCardLabel: 'Carta',
+        analyticsPeriodLabel: 'Periodo',
+        analyticsFlowLabel: 'Flusso',
+        periodMonthly: 'Mensile',
+        periodDaily: 'Giornaliero',
+        selectMonthLabel: 'Mese',
+        selectDateLabel: 'Data',
+        prevVsCurrTitle: 'Mese Precedente vs Mese Corrente',
+        allReportLabel: 'Riepilogo Completo (Tutte le Carte)',
+        downloadAllPdfBtn: '📄 Scarica PDF Riepilogo Tutte le Carte',
         changeCardDesignTitle: 'Cambia Design Carta',
         updateDesignBtn: 'Aggiorna Design',
         designBtnLabel: '🎨 Design',
@@ -2650,9 +3038,20 @@
         settingsTitle: 'Ajustes',
         backToMenuBtn: 'Menú',
         tabCards: 'Mis Tarjetas',
+        tabAnalytics: 'Analítica y Comparar',
         tabAppearance: 'Temas e Idioma',
         tabSecurity: 'PIN',
-        tabBackup: 'Copia',
+        tabBackup: 'Copia y PDF',
+        analyticsCardLabel: 'Tarjeta',
+        analyticsPeriodLabel: 'Vista',
+        analyticsFlowLabel: 'Tipo',
+        periodMonthly: 'Mensual',
+        periodDaily: 'Diario',
+        selectMonthLabel: 'Mes',
+        selectDateLabel: 'Fecha',
+        prevVsCurrTitle: 'Mes Anterior vs Mes Actual',
+        allReportLabel: 'Resumen Completo (Todas las Tarjetas)',
+        downloadAllPdfBtn: '📄 Descargar PDF de Todas las Tarjetas',
         changeCardDesignTitle: 'Cambiar Diseño de Tarjeta',
         updateDesignBtn: 'Actualizar Diseño',
         designBtnLabel: '🎨 Diseño',
@@ -2740,9 +3139,20 @@
         settingsTitle: 'ওয়ালেট সেটিংস',
         backToMenuBtn: 'মেনু',
         tabCards: 'আমার কার্ড',
+        tabAnalytics: 'অ্যানালিটিক্স ও তুলনা',
         tabAppearance: 'থিম ও ভাষা',
         tabSecurity: 'পিন লক',
-        tabBackup: 'ব্যাকআপ',
+        tabBackup: 'ব্যাকআপ ও PDF',
+        analyticsCardLabel: 'কার্ড নির্বাচন',
+        analyticsPeriodLabel: 'সময়কাল',
+        analyticsFlowLabel: 'লেনদেনের ধরন',
+        periodMonthly: 'মাসিক',
+        periodDaily: 'দৈনিক',
+        selectMonthLabel: 'মাস',
+        selectDateLabel: 'তারিখ',
+        prevVsCurrTitle: 'আগের মাস বনাম চলমান মাস (খাতভিত্তিক তুলনা)',
+        allReportLabel: 'সব কার্ডের পূর্ণাঙ্গ রিপোর্ট',
+        downloadAllPdfBtn: '📄 সব কার্ডের সামারি PDF ডাউনলোড',
         changeCardDesignTitle: 'কার্ডের ডিজাইন বদলান',
         updateDesignBtn: 'ডিজাইন আপডেট করুন',
         designBtnLabel: '🎨 ডিজাইন',
@@ -3031,6 +3441,11 @@
     let selectedNewIcon = ICON_LIBRARY[0];
     let statementCardId = null;
 
+    // Analytics state
+    let analyticsCardScope = 'all';
+    let analyticsPeriod = 'monthly';
+    let analyticsFlow = 'expense';
+
     let currentDecryptedJsonString = '';
     let currentParsedBackupData = null;
 
@@ -3292,12 +3707,17 @@
 
     function updateSettingsMenuSubtitles() {
       const cardsMeta = document.getElementById('menuCardsMeta');
+      const anaMeta = document.getElementById('menuAnalyticsMeta');
       const appMeta = document.getElementById('menuAppearanceMeta');
       const secMeta = document.getElementById('menuSecurityMeta');
 
       const cardCount = Array.isArray(state.cards) ? state.cards.length : 0;
       if (cardsMeta) {
         cardsMeta.textContent = `${cardCount} card${cardCount === 1 ? '' : 's'} • Add, reorder or style`;
+      }
+
+      if (anaMeta) {
+        anaMeta.textContent = `${t('periodMonthly')} / ${t('periodDaily')} charts & month diff`;
       }
 
       const themeObj = APP_THEMES.find(th => th.id === state.theme) || APP_THEMES[0];
@@ -3317,7 +3737,7 @@
       const panelWrapper = document.getElementById('settingsActivePanelWrapper');
       if (menuGrid) menuGrid.style.display = 'flex';
       if (panelWrapper) panelWrapper.style.display = 'none';
-      ['cardsTab', 'appearanceTab', 'securityTab', 'backupTab'].forEach(id => {
+      ['cardsTab', 'analyticsTab', 'appearanceTab', 'securityTab', 'backupTab'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';
       });
@@ -3332,6 +3752,7 @@
 
       const labelMap = {
         cardsTab: t('tabCards'),
+        analyticsTab: t('tabAnalytics'),
         appearanceTab: t('tabAppearance'),
         securityTab: t('tabSecurity'),
         backupTab: t('tabBackup')
@@ -3341,7 +3762,7 @@
       if (panelWrapper) panelWrapper.style.display = 'block';
       if (titleEl) titleEl.textContent = labelMap[panelId] || t('settingsTitle');
 
-      ['cardsTab', 'appearanceTab', 'securityTab', 'backupTab'].forEach(id => {
+      ['cardsTab', 'analyticsTab', 'appearanceTab', 'securityTab', 'backupTab'].forEach(id => {
         const panelEl = document.getElementById(id);
         if (!panelEl) return;
         const isMatch = id === panelId;
@@ -3352,6 +3773,367 @@
           panelEl.classList.add('settings-tab-panel');
         }
       });
+
+      if (panelId === 'analyticsTab') {
+        initAndRenderAnalytics();
+      }
+    }
+
+    // Analytics & Month-over-Month Comparison Logic
+    function getLocalYearMonth(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      return `${y}-${m}`;
+    }
+
+    function getLocalYearMonthDay(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getPreviousMonthKey(ymStr) {
+      const parts = String(ymStr || '').split('-');
+      if (parts.length !== 2) return '';
+      let year = parseInt(parts[0], 10);
+      let month = parseInt(parts[1], 10) - 1;
+      if (isNaN(year) || isNaN(month)) return '';
+      month -= 1;
+      if (month < 1) {
+        month = 12;
+        year -= 1;
+      }
+      return `${year}-${String(month).padStart(2, '0')}`;
+    }
+
+    function formatMonthLabel(ymStr) {
+      const parts = String(ymStr || '').split('-');
+      if (parts.length !== 2) return ymStr;
+      const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, 1);
+      return d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+    }
+
+    function initAndRenderAnalytics() {
+      const cardSel = document.getElementById('analyticsCardSelect');
+      const monthInput = document.getElementById('analyticsMonthInput');
+      const dateInput = document.getElementById('analyticsDateInput');
+
+      if (cardSel) {
+        const prevVal = cardSel.value || analyticsCardScope;
+        cardSel.innerHTML = `<option value="all">${t('allCards')}</option>`;
+        (state.cards || []).forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = `${c.name} (••${c.digits || '0000'}) [${c.currency}]`;
+          cardSel.appendChild(opt);
+        });
+        if ([...cardSel.options].some(o => o.value === prevVal)) {
+          cardSel.value = prevVal;
+          analyticsCardScope = prevVal;
+        } else {
+          cardSel.value = 'all';
+          analyticsCardScope = 'all';
+        }
+      }
+
+      if (monthInput && !monthInput.value) {
+        monthInput.value = getLocalYearMonth(new Date());
+      }
+      if (dateInput && !dateInput.value) {
+        dateInput.value = getLocalYearMonthDay(new Date());
+      }
+
+      document.querySelectorAll('#analyticsPeriodGroup .seg-pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.period === analyticsPeriod);
+      });
+      document.querySelectorAll('#analyticsFlowGroup .seg-pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.flow === analyticsFlow);
+      });
+
+      const monthRow = document.getElementById('analyticsMonthPickerRow');
+      const dayRow = document.getElementById('analyticsDayPickerRow');
+      if (monthRow) monthRow.style.display = analyticsPeriod === 'monthly' ? 'flex' : 'none';
+      if (dayRow) dayRow.style.display = analyticsPeriod === 'daily' ? 'flex' : 'none';
+
+      renderAnalyticsChartsAndComparison();
+    }
+
+    function getTxAmountForScope(tx, selectedCardObj) {
+      if (selectedCardObj && tx.type === 'transfer' && tx.toCardId === selectedCardObj.id && tx.cardId !== selectedCardObj.id) {
+        return Number(tx.convertedAmount) || 0;
+      }
+      return Number(tx.totalDeducted ?? tx.amount) || 0;
+    }
+
+    function renderAnalyticsChartsAndComparison() {
+      const selectedCard = analyticsCardScope !== 'all'
+        ? (state.cards || []).find(c => c.id === analyticsCardScope) || null
+        : null;
+
+      const displayCurrency = selectedCard
+        ? selectedCard.currency
+        : ((state.cards && state.cards[0] && state.cards[0].currency) || 'EUR');
+
+      const allTxs = state.transactions || [];
+      const scopedTxs = allTxs.filter(tx => {
+        if (!selectedCard) return true;
+        return tx.cardId === selectedCard.id || tx.toCardId === selectedCard.id;
+      });
+
+      const monthVal = document.getElementById('analyticsMonthInput')?.value || getLocalYearMonth(new Date());
+      const dateVal = document.getElementById('analyticsDateInput')?.value || getLocalYearMonthDay(new Date());
+
+      const matchesPeriod = (txDateIso) => {
+        const localDay = getLocalYearMonthDay(new Date(txDateIso));
+        if (analyticsPeriod === 'daily') {
+          return localDay === dateVal;
+        }
+        return localDay.slice(0, 7) === monthVal;
+      };
+
+      const periodTxs = scopedTxs.filter(tx => matchesPeriod(tx.date));
+
+      let sumAdd = 0;
+      let sumExpense = 0;
+      let sumTransfer = 0;
+      const catTotals = {};
+
+      periodTxs.forEach(tx => {
+        const amt = getTxAmountForScope(tx, selectedCard);
+        if (tx.type === 'add') sumAdd += amt;
+        else if (tx.type === 'expense') sumExpense += amt;
+        else if (tx.type === 'transfer') sumTransfer += amt;
+
+        if (tx.type === analyticsFlow) {
+          const catObj = state.categories.find(c => c.id === tx.categoryId);
+          const name = (catObj && catObj.name) || tx.categoryName || 'Other';
+          const icon = (catObj && catObj.icon) || tx.icon || '💳';
+          if (!catTotals[name]) {
+            catTotals[name] = { name, icon, amount: 0, count: 0 };
+          }
+          catTotals[name].amount += amt;
+          catTotals[name].count += 1;
+        }
+      });
+
+      const anaAddEl = document.getElementById('anaKpiAdd');
+      const anaExpEl = document.getElementById('anaKpiExpense');
+      const anaTrEl = document.getElementById('anaKpiTransfer');
+      if (anaAddEl) anaAddEl.textContent = `+${formatMoney(sumAdd, displayCurrency, true)}`;
+      if (anaExpEl) anaExpEl.textContent = `−${formatMoney(sumExpense, displayCurrency, true)}`;
+      if (anaTrEl) anaTrEl.textContent = `⇄ ${formatMoney(sumTransfer, displayCurrency, true)}`;
+
+      const rankedCats = Object.values(catTotals).sort((a, b) => b.amount - a.amount);
+      const flowTotal = rankedCats.reduce((acc, item) => acc + item.amount, 0);
+
+      const flowLabelMap = {
+        expense: t('filterExpense'),
+        add: t('filterAdded'),
+        transfer: t('filterTransfer')
+      };
+      const flowColorMap = {
+        expense: 'var(--danger)',
+        add: 'var(--emerald)',
+        transfer: 'var(--blue)'
+      };
+      const activeFlowColor = flowColorMap[analyticsFlow] || 'var(--blue)';
+
+      const donutTitle = document.getElementById('donutChartTitle');
+      const donutSub = document.getElementById('donutChartSub');
+      const donutContainer = document.getElementById('donutChartContainer');
+      if (donutTitle) donutTitle.textContent = `${flowLabelMap[analyticsFlow]} Pie Breakdown`;
+      if (donutSub) donutSub.textContent = `${rankedCats.length} categories`;
+
+      if (donutContainer) {
+        if (rankedCats.length === 0 || flowTotal <= 0) {
+          donutContainer.innerHTML = `<div style="text-align:center;padding:16px 8px;color:var(--text-secondary);font-size:12.5px;">No ${flowLabelMap[analyticsFlow].toLowerCase()} records for this selection.</div>`;
+        } else {
+          let currentDeg = 0;
+          const segments = rankedCats.map((item, idx) => {
+            const color = CHART_PALETTE[idx % CHART_PALETTE.length];
+            const pct = (item.amount / flowTotal) * 100;
+            const start = currentDeg;
+            const end = idx === rankedCats.length - 1 ? 360 : currentDeg + (pct / 100) * 360;
+            currentDeg = end;
+            return { ...item, color, pct, start, end };
+          });
+
+          const gradientStops = segments
+            .map(s => `${s.color} ${s.start.toFixed(1)}deg ${s.end.toFixed(1)}deg`)
+            .join(', ');
+
+          const legendHtml = segments.slice(0, 6).map(s => `
+            <div class="donut-legend-item">
+              <div class="donut-legend-left">
+                <span class="donut-swatch" style="background:${s.color};"></span>
+                <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.icon} ${s.name}</span>
+              </div>
+              <span style="font-variant-numeric:tabular-nums;white-space:nowrap;">${s.pct.toFixed(0)}%</span>
+            </div>
+          `).join('');
+
+          donutContainer.innerHTML = `
+            <div class="donut-layout">
+              <div class="donut-ring-wrap" style="background: conic-gradient(${gradientStops});">
+                <div class="donut-hole">
+                  <span class="donut-hole-lbl">${flowLabelMap[analyticsFlow]}</span>
+                  <span class="donut-hole-val">${formatMoney(flowTotal, displayCurrency, true)}</span>
+                </div>
+              </div>
+              <div class="donut-legend">${legendHtml}</div>
+            </div>
+          `;
+        }
+      }
+
+      const barTitle = document.getElementById('barChartTitle');
+      const barSub = document.getElementById('barChartSub');
+      const barContainer = document.getElementById('barChartContainer');
+      if (barTitle) barTitle.textContent = `${flowLabelMap[analyticsFlow]} Visual Bars`;
+      if (barSub) barSub.textContent = analyticsPeriod === 'monthly' ? formatMonthLabel(monthVal) : dateVal;
+
+      if (barContainer) {
+        if (rankedCats.length === 0 || flowTotal <= 0) {
+          barContainer.innerHTML = `<div style="text-align:center;padding:16px 8px;color:var(--text-secondary);font-size:12.5px;">No bar data available.</div>`;
+        } else {
+          const maxAmt = rankedCats[0].amount || 1;
+          barContainer.innerHTML = `<div class="bar-chart-list">` + rankedCats.map((item, idx) => {
+            const widthPct = Math.max(4, Math.round((item.amount / maxAmt) * 100));
+            const sharePct = flowTotal > 0 ? ((item.amount / flowTotal) * 100).toFixed(1) : '0.0';
+            const barColor = idx === 0 ? activeFlowColor : CHART_PALETTE[idx % CHART_PALETTE.length];
+            return `
+              <div class="bar-row-item">
+                <div class="bar-row-top">
+                  <span>${item.icon} ${item.name} <span style="color:var(--text-secondary);font-weight:600;">(${sharePct}%)</span></span>
+                  <span style="font-variant-numeric:tabular-nums;">${formatMoney(item.amount, displayCurrency, true)}</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:${widthPct}%;background:${barColor};"></div>
+                </div>
+              </div>
+            `;
+          }).join('') + `</div>`;
+        }
+      }
+
+      renderMonthOverMonthComparison(scopedTxs, monthVal, displayCurrency, selectedCard);
+    }
+
+    function renderMonthOverMonthComparison(scopedTxs, currMonthKey, currency, selectedCard) {
+      const prevMonthKey = getPreviousMonthKey(currMonthKey);
+      const badgeEl = document.getElementById('monthCompareBadge');
+      const summaryEl = document.getElementById('monthCompareSummary');
+      const listEl = document.getElementById('monthCompareList');
+
+      if (badgeEl) {
+        badgeEl.textContent = `${formatMonthLabel(prevMonthKey)} ➔ ${formatMonthLabel(currMonthKey)}`;
+      }
+
+      const targetFlow = analyticsFlow === 'add' ? 'add' : 'expense';
+      const isExpenseCompare = targetFlow === 'expense';
+
+      const prevByCat = {};
+      const currByCat = {};
+      let prevTotal = 0;
+      let currTotal = 0;
+
+      scopedTxs.forEach(tx => {
+        if (tx.type !== targetFlow) return;
+        const txMonth = getLocalYearMonthDay(new Date(tx.date)).slice(0, 7);
+        const amt = getTxAmountForScope(tx, selectedCard);
+        const catObj = state.categories.find(c => c.id === tx.categoryId);
+        const name = (catObj && catObj.name) || tx.categoryName || 'Other';
+        const icon = (catObj && catObj.icon) || tx.icon || '💳';
+
+        if (txMonth === prevMonthKey) {
+          prevTotal += amt;
+          if (!prevByCat[name]) prevByCat[name] = { name, icon, amount: 0 };
+          prevByCat[name].amount += amt;
+        } else if (txMonth === currMonthKey) {
+          currTotal += amt;
+          if (!currByCat[name]) currByCat[name] = { name, icon, amount: 0 };
+          currByCat[name].amount += amt;
+        }
+      });
+
+      const totalDiff = currTotal - prevTotal;
+      const totalDiffPrefix = totalDiff > 0 ? '+' : totalDiff < 0 ? '−' : '';
+      let totalBadgeClass = 'neutral';
+      if (totalDiff > 0) totalBadgeClass = isExpenseCompare ? 'up-bad' : 'up-good';
+      if (totalDiff < 0) totalBadgeClass = isExpenseCompare ? 'down-good' : 'down-bad';
+
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <div class="compare-stat-box">
+            <div style="font-size:10.5px;font-weight:700;color:var(--text-secondary);">${formatMonthLabel(prevMonthKey)} (${flowLabelName(targetFlow)})</div>
+            <div style="font-size:14px;font-weight:800;margin-top:2px;">${formatMoney(prevTotal, currency, true)}</div>
+          </div>
+          <div class="compare-stat-box">
+            <div style="font-size:10.5px;font-weight:700;color:var(--text-secondary);">${formatMonthLabel(currMonthKey)} (${flowLabelName(targetFlow)})</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:2px;">
+              <span style="font-size:14px;font-weight:800;">${formatMoney(currTotal, currency, true)}</span>
+              <span class="compare-delta-badge ${totalBadgeClass}">${totalDiffPrefix}${formatMoney(Math.abs(totalDiff), currency, true)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const allCatNames = new Set([...Object.keys(prevByCat), ...Object.keys(currByCat)]);
+      const rows = Array.from(allCatNames).map(name => {
+        const pItem = prevByCat[name] || { name, icon: currByCat[name]?.icon || '💳', amount: 0 };
+        const cItem = currByCat[name] || { name, icon: prevByCat[name]?.icon || '💳', amount: 0 };
+        const diff = cItem.amount - pItem.amount;
+        return {
+          name,
+          icon: cItem.icon || pItem.icon,
+          prevAmt: pItem.amount,
+          currAmt: cItem.amount,
+          diff,
+          absDiff: Math.abs(diff)
+        };
+      }).sort((a, b) => b.absDiff - a.absDiff || b.currAmt - a.currAmt);
+
+      if (!listEl) return;
+
+      if (rows.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center;padding:12px 8px;color:var(--text-secondary);font-size:12px;">No ${flowLabelName(targetFlow).toLowerCase()} transactions in ${formatMonthLabel(prevMonthKey)} or ${formatMonthLabel(currMonthKey)}.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = rows.map(r => {
+        const sign = r.diff > 0 ? '+' : r.diff < 0 ? '−' : '';
+        let badgeCls = 'neutral';
+        let statusNote = 'Same';
+        if (r.diff > 0) {
+          badgeCls = isExpenseCompare ? 'up-bad' : 'up-good';
+          statusNote = isExpenseCompare ? 'More spent' : 'More added';
+        } else if (r.diff < 0) {
+          badgeCls = isExpenseCompare ? 'down-good' : 'down-bad';
+          statusNote = isExpenseCompare ? 'Less spent' : 'Less added';
+        }
+
+        return `
+          <div class="compare-cat-row">
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.icon} ${r.name}</div>
+              <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">
+                Prev: ${formatMoney(r.prevAmt, currency, true)} • Curr: ${formatMoney(r.currAmt, currency, true)}
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <span class="compare-delta-badge ${badgeCls}">${sign}${formatMoney(r.absDiff, currency, true)}</span>
+              <div style="font-size:10px;color:var(--text-secondary);margin-top:2px;font-weight:600;">${statusNote}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function flowLabelName(flowType) {
+      if (flowType === 'add') return t('filterAdded');
+      if (flowType === 'transfer') return t('filterTransfer');
+      return t('filterExpense');
     }
 
     function formatMoney(amount, currencyCode, forceReveal = false) {
@@ -3391,9 +4173,6 @@
 
     function applyTranslations() {
       document.documentElement.lang = state.lang || 'en';
-      const langObj = LANGUAGES.find(l => l.code === state.lang) || LANGUAGES[0];
-      const langBtn = document.getElementById('quickLangBtn');
-      if (langBtn) langBtn.textContent = langObj.short;
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -3412,10 +4191,8 @@
     }
 
     function renderThemeAndLangGrids() {
-      const grids = ['quickThemeGrid', 'settingsThemeGrid'];
-      grids.forEach(gridId => {
-        const container = document.getElementById(gridId);
-        if (!container) return;
+      const container = document.getElementById('settingsThemeGrid');
+      if (container) {
         container.innerHTML = '';
         APP_THEMES.forEach(th => {
           const card = document.createElement('div');
@@ -3434,13 +4211,11 @@
           });
           container.appendChild(card);
         });
-      });
+      }
 
-      const langGrids = ['quickLangGrid', 'settingsLangGrid'];
-      langGrids.forEach(gridId => {
-        const container = document.getElementById(gridId);
-        if (!container) return;
-        container.innerHTML = '';
+      const langContainer = document.getElementById('settingsLangGrid');
+      if (langContainer) {
+        langContainer.innerHTML = '';
         LANGUAGES.forEach(lg => {
           const btn = document.createElement('button');
           btn.className = 'lang-option-btn' + (state.lang === lg.code ? ' active' : '');
@@ -3452,9 +4227,9 @@
             refreshAll(false);
             renderThemeAndLangGrids();
           });
-          container.appendChild(btn);
+          langContainer.appendChild(btn);
         });
-      });
+      }
     }
 
     function updateTotalBalancesHero() {
@@ -4890,19 +5665,40 @@
         await exportPdfBlob(blob, `PocketFlow_All_Cards_Summary_${dateTag}.pdf`, 'All cards summary PDF ready!');
       });
 
-      const openAppearance = () => {
-        triggerHaptic();
-        renderThemeAndLangGrids();
-        document.getElementById('appearanceBackdrop').classList.add('open');
-      };
-      document.getElementById('quickThemeBtn').addEventListener('click', openAppearance);
-      document.getElementById('quickLangBtn').addEventListener('click', openAppearance);
-      document.getElementById('closeAppearanceBtn').addEventListener('click', () => {
-        document.getElementById('appearanceBackdrop').classList.remove('open');
+      // Analytics event listeners
+      document.getElementById('analyticsCardSelect')?.addEventListener('change', (e) => {
+        analyticsCardScope = e.target.value;
+        renderAnalyticsChartsAndComparison();
       });
-      document.getElementById('appearanceBackdrop').addEventListener('click', (e) => {
-        if (e.target.id === 'appearanceBackdrop') document.getElementById('appearanceBackdrop').classList.remove('open');
+
+      document.querySelectorAll('#analyticsPeriodGroup .seg-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          triggerHaptic();
+          analyticsPeriod = btn.dataset.period;
+          document.querySelectorAll('#analyticsPeriodGroup .seg-pill-btn').forEach(b => {
+            b.classList.toggle('active', b === btn);
+          });
+          const monthRow = document.getElementById('analyticsMonthPickerRow');
+          const dayRow = document.getElementById('analyticsDayPickerRow');
+          if (monthRow) monthRow.style.display = analyticsPeriod === 'monthly' ? 'flex' : 'none';
+          if (dayRow) dayRow.style.display = analyticsPeriod === 'daily' ? 'flex' : 'none';
+          renderAnalyticsChartsAndComparison();
+        });
       });
+
+      document.querySelectorAll('#analyticsFlowGroup .seg-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          triggerHaptic();
+          analyticsFlow = btn.dataset.flow;
+          document.querySelectorAll('#analyticsFlowGroup .seg-pill-btn').forEach(b => {
+            b.classList.toggle('active', b === btn);
+          });
+          renderAnalyticsChartsAndComparison();
+        });
+      });
+
+      document.getElementById('analyticsMonthInput')?.addEventListener('change', renderAnalyticsChartsAndComparison);
+      document.getElementById('analyticsDateInput')?.addEventListener('change', renderAnalyticsChartsAndComparison);
 
       document.querySelectorAll('.filter-tab').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -5077,137 +5873,135 @@
       });
 
       document.getElementById('copyBackupBtn').addEventListener('click', async () => {
-        const encryptedText = encryptBackupPayload(JSON.stringify(state));
+        const jsonStr = JSON.stringify(state, null, 2);
+        const encryptedStr = encryptBackupPayload(jsonStr);
         try {
-          await navigator.clipboard.writeText(encryptedText);
+          await navigator.clipboard.writeText(encryptedStr);
           showToast('Encrypted backup copied!');
         } catch (e) {
-          const tempArea = document.createElement('textarea');
-          tempArea.value = encryptedText;
-          document.body.appendChild(tempArea);
-          tempArea.select();
+          const temp = document.createElement('textarea');
+          temp.value = encryptedStr;
+          document.body.appendChild(temp);
+          temp.select();
           document.execCommand('copy');
-          tempArea.remove();
+          temp.remove();
           showToast('Encrypted backup copied!');
         }
       });
 
-      document.getElementById('pasteEncryptedBtn')?.addEventListener('click', async () => {
-        const inputEl = document.getElementById('backupSmallInput');
-        if (!inputEl) return;
+      const smallInputEl = document.getElementById('backupSmallInput');
+      const pasteBtnEl = document.getElementById('pasteEncryptedBtn');
+      const jsonBtnEl = document.getElementById('decryptedJsonBtn');
 
-        let pastedText = '';
-        try {
-          if (navigator.clipboard && navigator.clipboard.readText) {
-            pastedText = await navigator.clipboard.readText();
-          }
-        } catch (err) {
-          pastedText = '';
-        }
-
-        if (!pastedText) {
-          inputEl.focus();
+      if (pasteBtnEl && smallInputEl) {
+        pasteBtnEl.addEventListener('click', async () => {
+          triggerHaptic();
+          let pastedText = '';
           try {
-            document.execCommand('paste');
-            pastedText = inputEl.value;
+            if (navigator.clipboard && navigator.clipboard.readText) {
+              pastedText = await navigator.clipboard.readText();
+            }
           } catch (err) {}
-        }
 
-        if (!pastedText) {
-          inputEl.focus();
-          showToast('Input বক্সে চাপ দিয়ে Paste করুন', true);
-          return;
-        }
+          if (!pastedText || !pastedText.trim()) {
+            smallInputEl.focus();
+            showToast('Tap input & Paste encrypted text', false);
+            return;
+          }
 
-        inputEl.value = pastedText.trim();
-
-        try {
-          decryptFromEncryptedInput(inputEl.value);
-          showToast('Decrypted! JSON বাটন এসেছে');
-        } catch (e) {
-          clearDecryptedJsonState();
-          showToast('Invalid or corrupted backup data', true);
-        }
-      });
-
-      document.getElementById('backupSmallInput')?.addEventListener('input', (e) => {
-        const val = e.target.value.trim();
-        if (!val) {
-          clearDecryptedJsonState();
-          return;
-        }
-        try {
-          decryptFromEncryptedInput(val);
-        } catch (err) {
-          clearDecryptedJsonState();
-        }
-      });
-
-      document.getElementById('decryptedJsonBtn')?.addEventListener('click', async () => {
-        if (!currentDecryptedJsonString) {
-          const inputVal = document.getElementById('backupSmallInput')?.value || '';
+          smallInputEl.value = pastedText.trim();
           try {
-            decryptFromEncryptedInput(inputVal);
-          } catch (e) {
-            return showToast('No decrypted JSON available', true);
+            decryptFromEncryptedInput(smallInputEl.value);
+            showToast('Decrypted! JSON button ready');
+          } catch (err) {
+            clearDecryptedJsonState();
+            showToast('Invalid encrypted backup text', true);
           }
-        }
+        });
 
-        if (!currentDecryptedJsonString) return;
+        smallInputEl.addEventListener('input', () => {
+          const val = smallInputEl.value.trim();
+          if (!val) {
+            clearDecryptedJsonState();
+            return;
+          }
+          try {
+            decryptFromEncryptedInput(val);
+          } catch (err) {
+            clearDecryptedJsonState();
+          }
+        });
+      }
 
-        try {
-          await navigator.clipboard.writeText(currentDecryptedJsonString);
-          showToast('Decrypted JSON copied!');
-        } catch (e) {
+      if (jsonBtnEl) {
+        jsonBtnEl.addEventListener('click', () => {
+          triggerHaptic();
+          if (!currentDecryptedJsonString && smallInputEl && smallInputEl.value.trim()) {
+            try {
+              decryptFromEncryptedInput(smallInputEl.value.trim());
+            } catch (e) {
+              showToast('Could not decrypt text', true);
+              return;
+            }
+          }
+          if (!currentDecryptedJsonString) {
+            showToast('Nothing decrypted yet', true);
+            return;
+          }
+          const previewBox = document.getElementById('decryptedPreviewBox');
           const jsonArea = document.getElementById('decryptedJsonArea');
-          if (jsonArea) {
-            jsonArea.select();
-            document.execCommand('copy');
+          if (previewBox && jsonArea) {
+            jsonArea.value = currentDecryptedJsonString;
+            previewBox.style.display = previewBox.style.display === 'none' ? 'block' : 'block';
           }
-          showToast('Decrypted JSON copied!');
-        }
-      });
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(currentDecryptedJsonString).catch(() => {});
+          }
+          showToast('Decrypted JSON shown & copied!');
+        });
+      }
 
       document.getElementById('restoreBackupBtn').addEventListener('click', () => {
-        try {
-          let dataToRestore = currentParsedBackupData;
-          if (!dataToRestore) {
-            const rawInput = document.getElementById('backupSmallInput')?.value || '';
-            dataToRestore = decryptFromEncryptedInput(rawInput);
-          }
-          if (!dataToRestore || !Array.isArray(dataToRestore.cards) || dataToRestore.cards.length === 0) {
-            throw new Error('Invalid data');
-          }
+        triggerHaptic();
+        const raw = smallInputEl ? smallInputEl.value.trim() : '';
+        if (!raw) {
+          return showToast('Paste encrypted backup first', true);
+        }
 
-          state = {
-            ...getDefaultState(),
-            ...dataToRestore,
-            cards: dataToRestore.cards,
-            categories: Array.isArray(dataToRestore.categories) && dataToRestore.categories.length > 0
-              ? dataToRestore.categories
-              : [...DEFAULT_CATEGORIES],
-            transactions: Array.isArray(dataToRestore.transactions) ? dataToRestore.transactions : []
-          };
-          activeCardIndex = 0;
-          saveState();
-          refreshAll(true);
-          document.getElementById('settingsBackdrop').classList.remove('open');
-          showToast('Wallet data restored!');
+        try {
+          const parsed = currentParsedBackupData || decryptFromEncryptedInput(raw);
+          if (parsed && Array.isArray(parsed.cards) && parsed.cards.length > 0) {
+            state = {
+              ...getDefaultState(),
+              ...parsed,
+              hideTotalBalance: Boolean(parsed.hideTotalBalance !== undefined ? parsed.hideTotalBalance : parsed.hideBalances),
+              hideActivityBalances: Boolean(parsed.hideActivityBalances !== undefined ? parsed.hideActivityBalances : parsed.hideBalances),
+              pinEnabled: Boolean(parsed.pinEnabled && parsed.pinHash),
+              pinHash: parsed.pinHash || '',
+              recoveryHash: parsed.recoveryHash || hashSecret('0000')
+            };
+            delete state.pinCode;
+            activeCardIndex = 0;
+            saveState();
+            refreshAll(true);
+            smallInputEl.value = '';
+            clearDecryptedJsonState();
+            document.getElementById('settingsBackdrop').classList.remove('open');
+            showToast('Backup restored successfully!');
+          } else {
+            showToast('Invalid backup data', true);
+          }
         } catch (e) {
-          showToast('Invalid or corrupted backup data', true);
+          showToast('Invalid encrypted backup or JSON', true);
         }
       });
 
-      refreshAll(true);
+      refreshAll(false);
 
       if (state.pinEnabled && state.pinHash) {
         showPinOverlay('unlock');
       }
     });
-
-    if (document.readyState === 'complete' || document.readyState === 'interactive') {
-      refreshAll(true);
-    }
   </script>
 </body>
 </html>
