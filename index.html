@@ -1609,61 +1609,113 @@
       100% { transform: translate(var(--tx), var(--ty)) rotate(240deg) scale(0.4); opacity: 0; }
     }
 
-    /* Modern iOS-style Segmented Tabs in Settings */
-    .tabs-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: var(--bg-subtle);
-      padding: 4px;
-      border-radius: 18px;
-      margin-bottom: 18px;
-      gap: 4px;
-      border: 1px solid var(--border-color);
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
-    }
-
-    .tab-btn {
-      padding: 8px 4px;
-      border: 1px solid transparent;
-      border-radius: 14px;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
+    /* Settings Menu Hub & Active Panel */
+    .settings-menu-grid {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      line-height: 1.15;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-                  background-color 0.22s ease,
-                  color 0.22s ease,
-                  box-shadow 0.22s ease,
-                  border-color 0.22s ease;
+      gap: 10px;
+      animation: tabPanelFade 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .tab-btn:active {
+    .settings-menu-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.2s ease,
+                  border-color 0.2s ease;
+    }
+
+    .settings-menu-card:active {
+      transform: scale(0.98);
+      background: var(--bg-input);
+    }
+
+    .settings-menu-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .settings-menu-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .settings-menu-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .settings-menu-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .settings-menu-chevron {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .settings-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .settings-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .settings-back-btn:active {
       transform: scale(0.95);
     }
 
-    .tab-btn .tab-ico {
+    .settings-active-section-title {
       font-size: 15px;
-      line-height: 1;
-      transition: transform 0.2s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--bg-card);
-      color: var(--text-primary);
       font-weight: 800;
-      border-color: var(--border-color);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    }
-
-    .tab-btn.active .tab-ico {
-      transform: scale(1.08);
     }
 
     .settings-tab-panel {
@@ -2166,154 +2218,193 @@
         <button class="icon-btn" id="closeSettingsBtn">✕</button>
       </div>
 
-      <div class="tabs-bar" role="tablist" aria-label="Settings sections">
-        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="cardsTab">
-          <span class="tab-ico">💳</span>
-          <span data-i18n="tabCards">My Cards</span>
-        </button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="appearanceTab">
-          <span class="tab-ico">🎨</span>
-          <span data-i18n="tabAppearance">Themes & Lang</span>
-        </button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="securityTab">
-          <span class="tab-ico">🔒</span>
-          <span data-i18n="tabSecurity">PIN Lock</span>
-        </button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="backupTab">
-          <span class="tab-ico">💾</span>
-          <span data-i18n="tabBackup">Backup</span>
-        </button>
-      </div>
-
-      <div id="cardsTab" class="settings-tab-panel">
-        <div id="settingsCardsList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
-
-        <div style="background:var(--bg-subtle);padding:14px;border-radius:18px;">
-          <div style="font-size:14px;font-weight:800;margin-bottom:10px;" data-i18n="addNewCardTitle">+ Add New Card</div>
-          <div class="form-group">
-            <input type="text" class="form-input" id="newCardName" placeholder="Card Name (e.g. UniCredit, Postepay...)" />
-          </div>
-          <div class="form-row form-group">
-            <input type="text" class="form-input" id="newCardDigits" maxlength="4" placeholder="Last 4 digits (4568)" />
-            <select class="form-select" id="newCardCurrency">
-              <option value="EUR" selected>EUR (€) — Euro</option>
-              <option value="USD">USD ($) — Dollar</option>
-              <option value="BDT">BDT (৳) — Taka</option>
-              <option value="JPY">JPY (¥) — Yen</option>
-              <option value="GBP">GBP (£) — Pound</option>
-              <option value="CHF">CHF — Swiss Franc</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" data-i18n="pickDesign">Pick Premium Material Design</label>
-            <div class="color-swatches" id="cardColorSwatches"></div>
-          </div>
-          <div class="form-row form-group" style="align-items:center;margin-top:14px;">
-            <input type="number" class="form-input" id="newCardBalance" placeholder="Initial Balance (0)" step="any" />
-          </div>
-          <button class="send-cta" style="width:100%;margin:6px 0 0;" id="saveNewCardBtn" data-i18n="saveCardBtn">Save Card</button>
-        </div>
-      </div>
-
-      <div id="appearanceTab" class="settings-tab-panel" style="display:none;">
-        <div class="form-group">
-          <label class="form-label" data-i18n="chooseTheme">Choose App Theme</label>
-          <div class="theme-grid" id="settingsThemeGrid"></div>
-        </div>
-        <div class="form-group">
-          <label class="form-label" data-i18n="chooseLang">Choose Language</label>
-          <div class="lang-grid" id="settingsLangGrid"></div>
-        </div>
-      </div>
-
-      <div id="securityTab" class="settings-tab-panel" style="display:none;">
-        <div class="security-status-card">
-          <div>
-            <div style="font-size:14.5px;font-weight:800;" data-i18n="pinLockTitle">4-Digit App PIN</div>
-            <div id="pinStatusText" style="font-size:12px;color:var(--text-secondary);margin-top:2px;">Disabled</div>
-          </div>
-          <label class="toggle-switch" aria-label="Toggle 4-digit PIN lock">
-            <input type="checkbox" id="pinToggleCheckbox" />
-            <span class="toggle-slider"></span>
-          </label>
-        </div>
-
-        <div id="pinConfiguredControls" style="display:none;">
-          <div class="form-group" style="background:var(--bg-subtle);padding:14px;border-radius:16px;">
-            <label class="form-label" data-i18n="recoveryKeyLabel">Secret Recovery Code (Only if you forget PIN)</label>
-            <div class="form-row">
-              <input type="text" class="form-input" id="recoveryKeyInput" placeholder="e.g. my-secret-99" />
-              <button class="pill-btn pill-add" style="padding:10px 14px;font-size:12px;" id="saveRecoveryKeyBtn" data-i18n="saveKeyBtn">Save</button>
+      <!-- Arranged Menu Buttons Shown First When Opening Settings -->
+      <div class="settings-menu-grid" id="settingsMenuGrid">
+        <button type="button" class="settings-menu-card" data-open-panel="cardsTab">
+          <div class="settings-menu-left">
+            <div class="settings-menu-badge">💳</div>
+            <div>
+              <div class="settings-menu-title" data-i18n="tabCards">My Cards</div>
+              <div class="settings-menu-meta" id="menuCardsMeta">Manage cards & add new card</div>
             </div>
-            <div style="font-size:11px;color:var(--text-secondary);margin-top:6px;" data-i18n="recoveryKeyHint">Anyone without this recovery code cannot bypass the PIN lock.</div>
           </div>
-          <button class="action-sheet-btn" id="changePinBtn" data-i18n="changePinBtn">🔑 Change 4-Digit PIN</button>
-          <button class="action-sheet-btn" id="lockNowBtn" data-i18n="lockNowBtn">🔒 Lock App Now</button>
-        </div>
+          <span class="settings-menu-chevron">›</span>
+        </button>
+
+        <button type="button" class="settings-menu-card" data-open-panel="appearanceTab">
+          <div class="settings-menu-left">
+            <div class="settings-menu-badge">🎨</div>
+            <div>
+              <div class="settings-menu-title" data-i18n="tabAppearance">Themes & Lang</div>
+              <div class="settings-menu-meta" id="menuAppearanceMeta">Theme & language options</div>
+            </div>
+          </div>
+          <span class="settings-menu-chevron">›</span>
+        </button>
+
+        <button type="button" class="settings-menu-card" data-open-panel="securityTab">
+          <div class="settings-menu-left">
+            <div class="settings-menu-badge">🔒</div>
+            <div>
+              <div class="settings-menu-title" data-i18n="tabSecurity">PIN Lock</div>
+              <div class="settings-menu-meta" id="menuSecurityMeta">4-digit passcode & recovery</div>
+            </div>
+          </div>
+          <span class="settings-menu-chevron">›</span>
+        </button>
+
+        <button type="button" class="settings-menu-card" data-open-panel="backupTab">
+          <div class="settings-menu-left">
+            <div class="settings-menu-badge">💾</div>
+            <div>
+              <div class="settings-menu-title" data-i18n="tabBackup">Backup</div>
+              <div class="settings-menu-meta" id="menuBackupMeta">Encrypted backup, restore & reset</div>
+            </div>
+          </div>
+          <span class="settings-menu-chevron">›</span>
+        </button>
       </div>
 
-      <div id="backupTab" class="settings-tab-panel" style="display:none;">
-        <div class="form-group">
-          <label class="form-label" data-i18n="copyBackupLabel">1. Encrypted Backup</label>
-          <button class="send-cta" style="width:100%;margin:4px 0 0;height:46px;font-size:14px;" id="copyBackupBtn" data-i18n="copyBackupBtn">🔐 Copy Encrypted Backup</button>
-        </div>
-
-        <hr style="border:none;border-top:1px solid var(--border-color);margin:16px 0;" />
-
-        <div class="form-group">
-          <label class="form-label">2. Paste Encrypted Backup & Decrypt</label>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <input
-              type="text"
-              class="form-input"
-              id="backupSmallInput"
-              placeholder="Encrypted text will paste here..."
-              style="flex:1;min-width:0;padding:10px 12px;font-size:13px;"
-            />
-            <button
-              type="button"
-              class="pill-btn pill-add"
-              id="pasteEncryptedBtn"
-              style="padding:10px 14px;font-size:12.5px;flex-shrink:0;"
-            >
-              Paste
-            </button>
-            <button
-              type="button"
-              class="pill-btn"
-              id="decryptedJsonBtn"
-              style="display:none;padding:10px 14px;font-size:12.5px;flex-shrink:0;background:var(--blue);color:#fff;"
-            >
-              JSON
-            </button>
-          </div>
-
-          <div id="decryptedPreviewBox" style="display:none;margin-top:10px;">
-            <label class="form-label" style="margin-bottom:4px;">Decrypted JSON Preview</label>
-            <textarea
-              class="form-textarea"
-              id="decryptedJsonArea"
-              rows="4"
-              readonly
-              style="font-size:11.5px;font-family:monospace;"
-            ></textarea>
-          </div>
-
-          <button
-            type="button"
-            class="send-cta"
-            style="width:100%;margin:10px 0 0;height:46px;font-size:14px;background:var(--emerald);color:#fff;"
-            id="restoreBackupBtn"
-          >
-            🔓 Backup Restore
+      <!-- Active Selected Panel (Hidden Initially Until Clicked) -->
+      <div id="settingsActivePanelWrapper" style="display:none;">
+        <div class="settings-panel-header">
+          <button type="button" class="settings-back-btn" id="backToSettingsMenuBtn">
+            <span>←</span>
+            <span data-i18n="backToMenuBtn">Settings Menu</span>
           </button>
+          <span class="settings-active-section-title" id="settingsActivePanelTitle">My Cards</span>
         </div>
 
-        <hr style="border:none;border-top:1px solid var(--border-color);margin:16px 0;" />
+        <div id="cardsTab" class="settings-tab-panel" style="display:none;">
+          <div id="settingsCardsList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
 
-        <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label" style="color:var(--danger);" data-i18n="dangerZone">Danger Zone</label>
-          <button class="reset-wallet-cta" id="resetWalletBtn" data-i18n="resetWalletBtn">♻️ Reset All Balances to 0</button>
+          <div style="background:var(--bg-subtle);padding:14px;border-radius:18px;">
+            <div style="font-size:14px;font-weight:800;margin-bottom:10px;" data-i18n="addNewCardTitle">+ Add New Card</div>
+            <div class="form-group">
+              <input type="text" class="form-input" id="newCardName" placeholder="Card Name (e.g. UniCredit, Postepay...)" />
+            </div>
+            <div class="form-row form-group">
+              <input type="text" class="form-input" id="newCardDigits" maxlength="4" placeholder="Last 4 digits (4568)" />
+              <select class="form-select" id="newCardCurrency">
+                <option value="EUR" selected>EUR (€) — Euro</option>
+                <option value="USD">USD ($) — Dollar</option>
+                <option value="BDT">BDT (৳) — Taka</option>
+                <option value="JPY">JPY (¥) — Yen</option>
+                <option value="GBP">GBP (£) — Pound</option>
+                <option value="CHF">CHF — Swiss Franc</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="pickDesign">Pick Premium Material Design</label>
+              <div class="color-swatches" id="cardColorSwatches"></div>
+            </div>
+            <div class="form-row form-group" style="align-items:center;margin-top:14px;">
+              <input type="number" class="form-input" id="newCardBalance" placeholder="Initial Balance (0)" step="any" />
+            </div>
+            <button class="send-cta" style="width:100%;margin:6px 0 0;" id="saveNewCardBtn" data-i18n="saveCardBtn">Save Card</button>
+          </div>
+        </div>
+
+        <div id="appearanceTab" class="settings-tab-panel" style="display:none;">
+          <div class="form-group">
+            <label class="form-label" data-i18n="chooseTheme">Choose App Theme</label>
+            <div class="theme-grid" id="settingsThemeGrid"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="chooseLang">Choose Language</label>
+            <div class="lang-grid" id="settingsLangGrid"></div>
+          </div>
+        </div>
+
+        <div id="securityTab" class="settings-tab-panel" style="display:none;">
+          <div class="security-status-card">
+            <div>
+              <div style="font-size:14.5px;font-weight:800;" data-i18n="pinLockTitle">4-Digit App PIN</div>
+              <div id="pinStatusText" style="font-size:12px;color:var(--text-secondary);margin-top:2px;">Disabled</div>
+            </div>
+            <label class="toggle-switch" aria-label="Toggle 4-digit PIN lock">
+              <input type="checkbox" id="pinToggleCheckbox" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div id="pinConfiguredControls" style="display:none;">
+            <div class="form-group" style="background:var(--bg-subtle);padding:14px;border-radius:16px;">
+              <label class="form-label" data-i18n="recoveryKeyLabel">Secret Recovery Code (Only if you forget PIN)</label>
+              <div class="form-row">
+                <input type="text" class="form-input" id="recoveryKeyInput" placeholder="e.g. my-secret-99" />
+                <button class="pill-btn pill-add" style="padding:10px 14px;font-size:12px;" id="saveRecoveryKeyBtn" data-i18n="saveKeyBtn">Save</button>
+              </div>
+              <div style="font-size:11px;color:var(--text-secondary);margin-top:6px;" data-i18n="recoveryKeyHint">Anyone without this recovery code cannot bypass the PIN lock.</div>
+            </div>
+            <button class="action-sheet-btn" id="changePinBtn" data-i18n="changePinBtn">🔑 Change 4-Digit PIN</button>
+            <button class="action-sheet-btn" id="lockNowBtn" data-i18n="lockNowBtn">🔒 Lock App Now</button>
+          </div>
+        </div>
+
+        <div id="backupTab" class="settings-tab-panel" style="display:none;">
+          <div class="form-group">
+            <label class="form-label" data-i18n="copyBackupLabel">1. Encrypted Backup</label>
+            <button class="send-cta" style="width:100%;margin:4px 0 0;height:46px;font-size:14px;" id="copyBackupBtn" data-i18n="copyBackupBtn">🔐 Copy Encrypted Backup</button>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border-color);margin:16px 0;" />
+
+          <div class="form-group">
+            <label class="form-label">2. Paste Encrypted Backup & Decrypt</label>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input
+                type="text"
+                class="form-input"
+                id="backupSmallInput"
+                placeholder="Encrypted text will paste here..."
+                style="flex:1;min-width:0;padding:10px 12px;font-size:13px;"
+              />
+              <button
+                type="button"
+                class="pill-btn pill-add"
+                id="pasteEncryptedBtn"
+                style="padding:10px 14px;font-size:12.5px;flex-shrink:0;"
+              >
+                Paste
+              </button>
+              <button
+                type="button"
+                class="pill-btn"
+                id="decryptedJsonBtn"
+                style="display:none;padding:10px 14px;font-size:12.5px;flex-shrink:0;background:var(--blue);color:#fff;"
+              >
+                JSON
+              </button>
+            </div>
+
+            <div id="decryptedPreviewBox" style="display:none;margin-top:10px;">
+              <label class="form-label" style="margin-bottom:4px;">Decrypted JSON Preview</label>
+              <textarea
+                class="form-textarea"
+                id="decryptedJsonArea"
+                rows="4"
+                readonly
+                style="font-size:11.5px;font-family:monospace;"
+              ></textarea>
+            </div>
+
+            <button
+              type="button"
+              class="send-cta"
+              style="width:100%;margin:10px 0 0;height:46px;font-size:14px;background:var(--emerald);color:#fff;"
+              id="restoreBackupBtn"
+            >
+              🔓 Backup Restore
+            </button>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border-color);margin:16px 0;" />
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" style="color:var(--danger);" data-i18n="dangerZone">Danger Zone</label>
+            <button class="reset-wallet-cta" id="resetWalletBtn" data-i18n="resetWalletBtn">♻️ Reset All Balances to 0</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2377,6 +2468,7 @@
         pickIconLabel: 'Pick an Icon',
         createCatBtn: 'Create Category',
         settingsTitle: 'Wallet Settings',
+        backToMenuBtn: 'Menu',
         tabCards: 'My Cards',
         tabAppearance: 'Themes & Lang',
         tabSecurity: 'PIN Lock',
@@ -2466,6 +2558,7 @@
         pickIconLabel: 'Scegli un’Icona',
         createCatBtn: 'Crea Categoria',
         settingsTitle: 'Impostazioni',
+        backToMenuBtn: 'Menu',
         tabCards: 'Le Mie Carte',
         tabAppearance: 'Temi e Lingua',
         tabSecurity: 'Blocco PIN',
@@ -2555,6 +2648,7 @@
         pickIconLabel: 'Elige un Icono',
         createCatBtn: 'Crear Categoría',
         settingsTitle: 'Ajustes',
+        backToMenuBtn: 'Menú',
         tabCards: 'Mis Tarjetas',
         tabAppearance: 'Temas e Idioma',
         tabSecurity: 'PIN',
@@ -2644,6 +2738,7 @@
         pickIconLabel: 'আইকন বাছাই করুন',
         createCatBtn: 'ক্যাটাগরি তৈরি করুন',
         settingsTitle: 'ওয়ালেট সেটিংস',
+        backToMenuBtn: 'মেনু',
         tabCards: 'আমার কার্ড',
         tabAppearance: 'থিম ও ভাষা',
         tabSecurity: 'পিন লক',
@@ -3153,6 +3248,7 @@
           state.pinEnabled = true;
           saveState();
           renderSecurityTab();
+          updateSettingsMenuSubtitles();
           triggerHaptic();
           hidePinOverlay();
           showToast(t('pinSetSuccess'));
@@ -3192,6 +3288,70 @@
       toggle.checked = active;
       statusEl.textContent = active ? t('pinEnabledStatus') : t('pinDisabledStatus');
       controlsEl.style.display = active ? 'block' : 'none';
+    }
+
+    function updateSettingsMenuSubtitles() {
+      const cardsMeta = document.getElementById('menuCardsMeta');
+      const appMeta = document.getElementById('menuAppearanceMeta');
+      const secMeta = document.getElementById('menuSecurityMeta');
+
+      const cardCount = Array.isArray(state.cards) ? state.cards.length : 0;
+      if (cardsMeta) {
+        cardsMeta.textContent = `${cardCount} card${cardCount === 1 ? '' : 's'} • Add, reorder or style`;
+      }
+
+      const themeObj = APP_THEMES.find(th => th.id === state.theme) || APP_THEMES[0];
+      const langObj = LANGUAGES.find(l => l.code === state.lang) || LANGUAGES[0];
+      if (appMeta) {
+        appMeta.textContent = `${themeObj.name} • ${langObj.label}`;
+      }
+
+      if (secMeta) {
+        const active = Boolean(state.pinEnabled && state.pinHash);
+        secMeta.textContent = active ? t('pinEnabledStatus') : t('pinDisabledStatus');
+      }
+    }
+
+    function showSettingsMenuHub() {
+      const menuGrid = document.getElementById('settingsMenuGrid');
+      const panelWrapper = document.getElementById('settingsActivePanelWrapper');
+      if (menuGrid) menuGrid.style.display = 'flex';
+      if (panelWrapper) panelWrapper.style.display = 'none';
+      ['cardsTab', 'appearanceTab', 'securityTab', 'backupTab'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      updateSettingsMenuSubtitles();
+    }
+
+    function openSettingsPanel(panelId) {
+      triggerHaptic();
+      const menuGrid = document.getElementById('settingsMenuGrid');
+      const panelWrapper = document.getElementById('settingsActivePanelWrapper');
+      const titleEl = document.getElementById('settingsActivePanelTitle');
+
+      const labelMap = {
+        cardsTab: t('tabCards'),
+        appearanceTab: t('tabAppearance'),
+        securityTab: t('tabSecurity'),
+        backupTab: t('tabBackup')
+      };
+
+      if (menuGrid) menuGrid.style.display = 'none';
+      if (panelWrapper) panelWrapper.style.display = 'block';
+      if (titleEl) titleEl.textContent = labelMap[panelId] || t('settingsTitle');
+
+      ['cardsTab', 'appearanceTab', 'securityTab', 'backupTab'].forEach(id => {
+        const panelEl = document.getElementById(id);
+        if (!panelEl) return;
+        const isMatch = id === panelId;
+        panelEl.style.display = isMatch ? 'block' : 'none';
+        if (isMatch) {
+          panelEl.classList.remove('settings-tab-panel');
+          void panelEl.offsetWidth;
+          panelEl.classList.add('settings-tab-panel');
+        }
+      });
     }
 
     function formatMoney(amount, currencyCode, forceReveal = false) {
@@ -3248,6 +3408,7 @@
       if (noteInput) noteInput.placeholder = t('notePlaceholder');
 
       renderSecurityTab();
+      updateSettingsMenuSubtitles();
     }
 
     function renderThemeAndLangGrids() {
@@ -3269,6 +3430,7 @@
             saveState();
             applyTheme();
             renderThemeAndLangGrids();
+            updateSettingsMenuSubtitles();
           });
           container.appendChild(card);
         });
@@ -4474,6 +4636,7 @@
       renderSwatches();
       renderThemeAndLangGrids();
       renderSecurityTab();
+      showSettingsMenuHub();
       const recInput = document.getElementById('recoveryKeyInput');
       if (recInput) recInput.value = '';
       const smallInput = document.getElementById('backupSmallInput');
@@ -4667,6 +4830,7 @@
           state.pinHash = '';
           saveState();
           renderSecurityTab();
+          updateSettingsMenuSubtitles();
           hidePinOverlay();
           showToast(t('pinOffSuccess'));
         } else {
@@ -4686,6 +4850,7 @@
             state.pinHash = '';
             saveState();
             renderSecurityTab();
+            updateSettingsMenuSubtitles();
             showToast(t('pinOffSuccess'));
           } else {
             e.target.checked = true;
@@ -4857,30 +5022,21 @@
 
       document.getElementById('settingsBtn').addEventListener('click', openSettingsModal);
       document.getElementById('closeSettingsBtn').addEventListener('click', () => document.getElementById('settingsBackdrop').classList.remove('open'));
+      document.getElementById('settingsBackdrop')?.addEventListener('click', (e) => {
+        if (e.target.id === 'settingsBackdrop') {
+          document.getElementById('settingsBackdrop').classList.remove('open');
+        }
+      });
 
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          triggerHaptic();
-          document.querySelectorAll('.tab-btn').forEach(b => {
-            b.classList.remove('active');
-            b.setAttribute('aria-selected', 'false');
-          });
-          btn.classList.add('active');
-          btn.setAttribute('aria-selected', 'true');
-
-          const panels = ['cardsTab', 'appearanceTab', 'securityTab', 'backupTab'];
-          panels.forEach(panelId => {
-            const panelEl = document.getElementById(panelId);
-            if (!panelEl) return;
-            const isMatch = panelId === btn.dataset.tab;
-            panelEl.style.display = isMatch ? 'block' : 'none';
-            if (isMatch) {
-              panelEl.classList.remove('settings-tab-panel');
-              void panelEl.offsetWidth;
-              panelEl.classList.add('settings-tab-panel');
-            }
-          });
+      document.querySelectorAll('.settings-menu-card[data-open-panel]').forEach(cardBtn => {
+        cardBtn.addEventListener('click', () => {
+          openSettingsPanel(cardBtn.dataset.openPanel);
         });
+      });
+
+      document.getElementById('backToSettingsMenuBtn')?.addEventListener('click', () => {
+        triggerHaptic();
+        showSettingsMenuHub();
       });
 
       document.getElementById('saveNewCardBtn').addEventListener('click', () => {
